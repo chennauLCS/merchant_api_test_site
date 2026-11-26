@@ -68,7 +68,10 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
             text-align: center;
             transition: transform 0.2s, box-shadow 0.2s;
-            cursor: pointer; /* Makes it clear you can click categories */
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .card:hover {
@@ -76,9 +79,8 @@
             box-shadow: 0 6px 12px rgba(0,0,0,0.1);
         }
 
-        /* Makes product cards look like normal items, not clickable category buttons */
         .product-card {
-            cursor: default; 
+            cursor: default;
         }
 
         .card-image {
@@ -87,6 +89,21 @@
             object-fit: cover;
             border-radius: 4px;
             margin-bottom: 1rem;
+            background-color: #e2e8f0;
+        }
+
+        .sku {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-count {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: #2980b9;
+            font-weight: 600;
+            margin-top: 0.5rem;
         }
 
         .price {
@@ -129,6 +146,25 @@
             color: white;
         }
 
+        #toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background-color: #2c3e50;
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 200;
+        }
+
+        #toast.visible {
+            opacity: 1;
+        }
+
         footer {
             background-color: #2c3e50;
             color: white;
@@ -148,128 +184,355 @@
     <main>
         <div id="home-view" class="view-section">
             <h2>Shop by Category</h2>
-            <div class="grid-container">
-                
-                <div class="card" onclick="showCategory('audio-view')">
-                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80" alt="Audio" class="card-image">
-                    <h3>Audio & Sound</h3>
-                    <p>Explore headphones, earbuds, and speakers.</p>
-                </div>
-
-                <div class="card" onclick="showCategory('wearables-view')">
-                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" alt="Wearables" class="card-image">
-                    <h3>Wearables</h3>
-                    <p>Smart watches, fitness bands, and VR.</p>
-                </div>
-
-                <div class="card" onclick="showCategory('computing-view')">
-                    <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=500&q=80" alt="Computing" class="card-image">
-                    <h3>Computing & Accessories</h3>
-                    <p>Keyboards, monitors, and mice.</p>
-                </div>
-
-            </div>
+            <div id="categories-grid" class="grid-container"></div>
         </div>
 
-
-        <div id="audio-view" class="view-section hidden">
+        <div id="category-view" class="view-section hidden">
             <button class="back-btn" onclick="showHome()">&larr; Back to Categories</button>
-            <h2>Audio & Sound</h2>
-            <div class="grid-container">
-                <div class="card product-card">
-                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80" alt="Wireless Headphones" class="card-image">
-                    <h3>Wireless Headphones</h3>
-                    <div class="price">$199.99</div>
-                    <button class="action-btn" onclick="addToCart()">Add to Cart</button>
-                </div>
-                <div class="card product-card">
-                    <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80" alt="Wireless Earbuds" class="card-image">
-                    <h3>True Wireless Earbuds</h3>
-                    <div class="price">$129.00</div>
-                    <button class="action-btn" onclick="addToCart()">Add to Cart</button>
-                </div>
-            </div>
+            <h2 id="category-title"></h2>
+            <p id="category-description"></p>
+            <div id="products-grid" class="grid-container"></div>
         </div>
-
-
-        <div id="wearables-view" class="view-section hidden">
-            <button class="back-btn" onclick="showHome()">&larr; Back to Categories</button>
-            <h2>Wearables</h2>
-            <div class="grid-container">
-                <div class="card product-card">
-                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" alt="Smart Watch" class="card-image">
-                    <h3>Pro Smart Watch</h3>
-                    <div class="price">$149.50</div>
-                    <button class="action-btn" onclick="addToCart()">Add to Cart</button>
-                </div>
-                <div class="card product-card">
-                    <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=500&q=80" alt="Fitness Band" class="card-image">
-                    <h3>Active Fitness Band</h3>
-                    <div class="price">$49.99</div>
-                    <button class="action-btn" onclick="addToCart()">Add to Cart</button>
-                </div>
-            </div>
-        </div>
-
-
-        <div id="computing-view" class="view-section hidden">
-            <button class="back-btn" onclick="showHome()">&larr; Back to Categories</button>
-            <h2>Computing & Accessories</h2>
-            <div class="grid-container">
-                <div class="card product-card">
-                    <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=500&q=80" alt="Mechanical Keyboard" class="card-image">
-                    <h3>Mechanical Keyboard</h3>
-                    <div class="price">$89.00</div>
-                    <button class="action-btn" onclick="addToCart()">Add to Cart</button>
-                </div>
-                <div class="card product-card">
-                    <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&q=80" alt="4K Monitor" class="card-image">
-                    <h3>4K Ultra Monitor</h3>
-                    <div class="price">$320.00</div>
-                    <button class="action-btn" onclick="addToCart()">Add to Cart</button>
-                </div>
-            </div>
-        </div>
-
     </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
 
     <footer>
         <p>&copy; 2026 TechHaven Sample Store. All rights reserved.</p>
     </footer>
 
     <script>
+        // Helper for placeholder photos (replace with your own product URLs anytime)
+        const seededImg = (seed) => `https://picsum.photos/seed/${encodeURIComponent(seed)}/500/350`;
+
+        // Fallback SVG if an external image fails to load
+        const FALLBACK_SVG =
+            "data:image/svg+xml;utf8," +
+            encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="350" viewBox="0 0 500 350">' +
+                '<rect width="100%" height="100%" fill="#dfe6e9"/>' +
+                '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" ' +
+                'fill="#2c3e50" font-family="sans-serif" font-size="22">TechHaven Product</text></svg>'
+            );
+
+        // 10 Categories x 10 Products (100 total items)
+        const CATALOG = [
+            {
+                id: "audio",
+                name: "Audio & Sound",
+                description: "Explore headphones, earbuds, microphones, and speakers.",
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80",
+                items: [
+                    { id: "AUD-001", name: "Wireless Headphones", price: 199.99, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80" },
+                    { id: "AUD-002", name: "True Wireless Earbuds", price: 129.00, image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80" },
+                    { id: "AUD-003", name: "Portable Bluetooth Speaker", price: 79.99, image: seededImg("AUD-003") },
+                    { id: "AUD-004", name: "Studio Monitor Headphones", price: 249.00, image: seededImg("AUD-004") },
+                    { id: "AUD-005", name: "Dolby Soundbar 2.1", price: 299.99, image: seededImg("AUD-005") },
+                    { id: "AUD-006", name: "USB Condenser Microphone", price: 119.50, image: seededImg("AUD-006") },
+                    { id: "AUD-007", name: "Hi-Fi Bookshelf Speakers", price: 349.00, image: seededImg("AUD-007") },
+                    { id: "AUD-008", name: "ANC Neckband Earphones", price: 64.99, image: seededImg("AUD-008") },
+                    { id: "AUD-009", name: "Desktop DAC & Headphone Amp", price: 159.00, image: seededImg("AUD-009") },
+                    { id: "AUD-010", name: "Waterproof Shower Speaker", price: 39.99, image: seededImg("AUD-010") }
+                ]
+            },
+            {
+                id: "wearables",
+                name: "Wearables",
+                description: "Smart watches, fitness bands, rings, and XR headsets.",
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80",
+                items: [
+                    { id: "WRB-001", name: "Pro Smart Watch", price: 149.50, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" },
+                    { id: "WRB-002", name: "Active Fitness Band", price: 49.99, image: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=500&q=80" },
+                    { id: "WRB-003", name: "GPS Running Watch", price: 229.00, image: seededImg("WRB-003") },
+                    { id: "WRB-004", name: "Titanium Smart Ring", price: 279.00, image: seededImg("WRB-004") },
+                    { id: "WRB-005", name: "Standalone VR Headset", price: 399.99, image: seededImg("WRB-005") },
+                    { id: "WRB-006", name: "Smart Audio Sunglasses", price: 189.00, image: seededImg("WRB-006") },
+                    { id: "WRB-007", name: "Kids GPS Tracker Watch", price: 79.00, image: seededImg("WRB-007") },
+                    { id: "WRB-008", name: "Chest Strap Heart Rate Monitor", price: 69.50, image: seededImg("WRB-008") },
+                    { id: "WRB-009", name: "Hybrid Analog Smartwatch", price: 169.00, image: seededImg("WRB-009") },
+                    { id: "WRB-010", name: "AR Display Glasses", price: 329.00, image: seededImg("WRB-010") }
+                ]
+            },
+            {
+                id: "computing",
+                name: "Computing & Accessories",
+                description: "Keyboards, monitors, docks, webcams, and mice.",
+                image: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=500&q=80",
+                items: [
+                    { id: "CMP-001", name: "Mechanical Keyboard", price: 89.00, image: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=500&q=80" },
+                    { id: "CMP-002", name: "4K Ultra Monitor", price: 320.00, image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&q=80" },
+                    { id: "CMP-003", name: "Ergonomic Wireless Mouse", price: 59.99, image: seededImg("CMP-003") },
+                    { id: "CMP-004", name: "10-in-1 USB-C Docking Station", price: 114.99, image: seededImg("CMP-004") },
+                    { id: "CMP-005", name: "4K Autofocus Webcam", price: 129.99, image: seededImg("CMP-005") },
+                    { id: "CMP-006", name: "Aluminum Laptop Cooling Stand", price: 44.50, image: seededImg("CMP-006") },
+                    { id: "CMP-007", name: "Portable 15.6\" USB-C Monitor", price: 189.00, image: seededImg("CMP-007") },
+                    { id: "CMP-008", name: "Bluetooth Numeric Keypad", price: 29.99, image: seededImg("CMP-008") },
+                    { id: "CMP-009", name: "Thunderbolt 4 Cable (2m)", price: 49.00, image: seededImg("CMP-009") },
+                    { id: "CMP-010", name: "Compact Wireless Trackpad", price: 99.00, image: seededImg("CMP-010") }
+                ]
+            },
+            {
+                id: "smart-home",
+                name: "Smart Home & IoT",
+                description: "Thermostats, security cameras, lighting, and hubs.",
+                image: seededImg("cat-smart-home"),
+                items: [
+                    { id: "SMH-001", name: "Smart Wi-Fi Thermostat", price: 139.00, image: seededImg("SMH-001") },
+                    { id: "SMH-002", name: "2K Video Doorbell", price: 119.99, image: seededImg("SMH-002") },
+                    { id: "SMH-003", name: "RGB Smart LED Bulb (4-Pack)", price: 44.99, image: seededImg("SMH-003") },
+                    { id: "SMH-004", name: "Indoor Pan/Tilt Security Camera", price: 54.99, image: seededImg("SMH-004") },
+                    { id: "SMH-005", name: "Fingerprint Smart Door Lock", price: 179.00, image: seededImg("SMH-005") },
+                    { id: "SMH-006", name: "Mini Smart Plug (4-Pack)", price: 29.99, image: seededImg("SMH-006") },
+                    { id: "SMH-007", name: "Matter Smart Home Hub", price: 89.99, image: seededImg("SMH-007") },
+                    { id: "SMH-008", name: "Robot Vacuum & Mop", price: 349.00, image: seededImg("SMH-008") },
+                    { id: "SMH-009", name: "Smart Air Quality Monitor", price: 74.50, image: seededImg("SMH-009") },
+                    { id: "SMH-010", name: "Motorized Smart Blinds Kit", price: 149.00, image: seededImg("SMH-010") }
+                ]
+            },
+            {
+                id: "gaming",
+                name: "Gaming Gear",
+                description: "Esports mice, headsets, controllers, and streaming gear.",
+                image: seededImg("cat-gaming"),
+                items: [
+                    { id: "GAM-001", name: "Ultralight Esports Mouse", price: 79.99, image: seededImg("GAM-001") },
+                    { id: "GAM-002", name: "75% Hot-Swap Gaming Keyboard", price: 129.00, image: seededImg("GAM-002") },
+                    { id: "GAM-003", name: "7.1 Surround Gaming Headset", price: 99.99, image: seededImg("GAM-003") },
+                    { id: "GAM-004", name: "Pro Wireless Game Controller", price: 69.99, image: seededImg("GAM-004") },
+                    { id: "GAM-005", name: "Extended RGB Desk Mat", price: 34.99, image: seededImg("GAM-005") },
+                    { id: "GAM-006", name: "240Hz Curved Gaming Monitor", price: 379.00, image: seededImg("GAM-006") },
+                    { id: "GAM-007", name: "4K60 HDMI Capture Card", price: 159.99, image: seededImg("GAM-007") },
+                    { id: "GAM-008", name: "Programmable Stream Deck Mini", price: 94.50, image: seededImg("GAM-008") },
+                    { id: "GAM-009", name: "Headset Stand with USB Hub", price: 39.99, image: seededImg("GAM-009") },
+                    { id: "GAM-010", name: "Handheld Cloud Gaming Console", price: 299.00, image: seededImg("GAM-010") }
+                ]
+            },
+            {
+                id: "cameras",
+                name: "Cameras & Photography",
+                description: "Mirrorless cameras, gimbals, lenses, and studio lighting.",
+                image: seededImg("cat-cameras"),
+                items: [
+                    { id: "CAM-001", name: "Mirrorless 4K Digital Camera", price: 799.00, image: seededImg("CAM-001") },
+                    { id: "CAM-002", name: "Waterproof 5K Action Camera", price: 289.99, image: seededImg("CAM-002") },
+                    { id: "CAM-003", name: "3-Axis Smartphone Gimbal", price: 109.00, image: seededImg("CAM-003") },
+                    { id: "CAM-004", name: "Carbon Fiber Travel Tripod", price: 139.50, image: seededImg("CAM-004") },
+                    { id: "CAM-005", name: "12\" Bi-Color LED Ring Light", price: 49.99, image: seededImg("CAM-005") },
+                    { id: "CAM-006", name: "Compact Vlogging Camera", price: 499.00, image: seededImg("CAM-006") },
+                    { id: "CAM-007", name: "Wireless Lavalier Mic Kit", price: 89.00, image: seededImg("CAM-007") },
+                    { id: "CAM-008", name: "50mm f/1.8 Prime Lens", price: 219.00, image: seededImg("CAM-008") },
+                    { id: "CAM-009", name: "Weatherproof Camera Backpack", price: 94.99, image: seededImg("CAM-009") },
+                    { id: "CAM-010", name: "Instant Film Pocket Printer", price: 119.00, image: seededImg("CAM-010") }
+                ]
+            },
+            {
+                id: "networking",
+                name: "Networking & Wi-Fi",
+                description: "Routers, mesh systems, switches, and hotspots.",
+                image: seededImg("cat-networking"),
+                items: [
+                    { id: "NET-001", name: "Wi-Fi 6E Tri-Band Router", price: 249.99, image: seededImg("NET-001") },
+                    { id: "NET-002", name: "Whole-Home Mesh Wi-Fi (3-Pack)", price: 299.00, image: seededImg("NET-002") },
+                    { id: "NET-003", name: "8-Port Gigabit Managed Switch", price: 59.99, image: seededImg("NET-003") },
+                    { id: "NET-004", name: "USB-C to 2.5GbE Adapter", price: 34.99, image: seededImg("NET-004") },
+                    { id: "NET-005", name: "Portable Travel Wi-Fi 6 Router", price: 79.50, image: seededImg("NET-005") },
+                    { id: "NET-006", name: "Dual-Band Wi-Fi Range Extender", price: 44.99, image: seededImg("NET-006") },
+                    { id: "NET-007", name: "DOCSIS 3.1 Cable Modem", price: 149.00, image: seededImg("NET-007") },
+                    { id: "NET-008", name: "Cat8 Braided Ethernet Cable (15ft)", price: 19.99, image: seededImg("NET-008") },
+                    { id: "NET-009", name: "Powerline Ethernet Adapter Kit", price: 64.99, image: seededImg("NET-009") },
+                    { id: "NET-010", name: "5G Unlocked Mobile Hotspot", price: 219.00, image: seededImg("NET-010") }
+                ]
+            },
+            {
+                id: "storage",
+                name: "Storage & Memory",
+                description: "NVMe SSDs, portable drives, NAS enclosures, and SD cards.",
+                image: seededImg("cat-storage"),
+                items: [
+                    { id: "STR-001", name: "2TB NVMe M.2 Gen4 SSD", price: 149.99, image: seededImg("STR-001") },
+                    { id: "STR-002", name: "1TB Rugged Portable SSD", price: 109.00, image: seededImg("STR-002") },
+                    { id: "STR-003", name: "4TB External Desktop HDD", price: 99.50, image: seededImg("STR-003") },
+                    { id: "STR-004", name: "512GB UHS-I microSDXC Card", price: 44.99, image: seededImg("STR-004") },
+                    { id: "STR-005", name: "256GB Dual USB-C/A Flash Drive", price: 32.99, image: seededImg("STR-005") },
+                    { id: "STR-006", name: "2-Bay Personal Cloud NAS", price: 269.00, image: seededImg("STR-006") },
+                    { id: "STR-007", name: "32GB DDR5-6000 RAM Kit", price: 114.99, image: seededImg("STR-007") },
+                    { id: "STR-008", name: "Tool-Free NVMe SSD Enclosure", price: 29.99, image: seededImg("STR-008") },
+                    { id: "STR-009", name: "UHS-II Multi-Card USB-C Reader", price: 24.99, image: seededImg("STR-009") },
+                    { id: "STR-010", name: "128GB High-Endurance SD Card", price: 27.50, image: seededImg("STR-010") }
+                ]
+            },
+            {
+                id: "mobile",
+                name: "Mobile & Charging",
+                description: "GaN chargers, power banks, cables, and mounts.",
+                image: seededImg("cat-mobile"),
+                items: [
+                    { id: "MOB-001", name: "100W 4-Port GaN Wall Charger", price: 59.99, image: seededImg("MOB-001") },
+                    { id: "MOB-002", name: "20,000mAh PD Power Bank", price: 49.99, image: seededImg("MOB-002") },
+                    { id: "MOB-003", name: "3-in-1 Magnetic Charging Stand", price: 74.99, image: seededImg("MOB-003") },
+                    { id: "MOB-004", name: "Magnetic Wireless Car Mount", price: 39.50, image: seededImg("MOB-004") },
+                    { id: "MOB-005", name: "240W Braided USB-C Cable (2-Pack)", price: 19.99, image: seededImg("MOB-005") },
+                    { id: "MOB-006", name: "15W Slim Wireless Charging Pad", price: 24.99, image: seededImg("MOB-006") },
+                    { id: "MOB-007", name: "65W Dual-Port Car Charger", price: 29.99, image: seededImg("MOB-007") },
+                    { id: "MOB-008", name: "Universal Travel Power Adapter", price: 34.99, image: seededImg("MOB-008") },
+                    { id: "MOB-009", name: "10-Outlet Surge Protector Strip", price: 42.99, image: seededImg("MOB-009") },
+                    { id: "MOB-010", name: "Waterproof Phone Dry Pouch (2-Pack)", price: 16.99, image: seededImg("MOB-010") }
+                ]
+            },
+            {
+                id: "office",
+                name: "Office & Ergonomics",
+                description: "Standing desks, monitor arms, lighting, and desk organization.",
+                image: seededImg("cat-office"),
+                items: [
+                    { id: "OFC-001", name: "Electric Standing Desk Converter", price: 229.00, image: seededImg("OFC-001") },
+                    { id: "OFC-002", name: "Dual Gas-Spring Monitor Arm", price: 89.99, image: seededImg("OFC-002") },
+                    { id: "OFC-003", name: "Asymmetric Monitor Light Bar", price: 54.99, image: seededImg("OFC-003") },
+                    { id: "OFC-004", name: "Under-Desk Cable Management Tray", price: 34.99, image: seededImg("OFC-004") },
+                    { id: "OFC-005", name: "Memory Foam Ergonomic Footrest", price: 39.99, image: seededImg("OFC-005") },
+                    { id: "OFC-006", name: "Adjustable Mesh Lumbar Cushion", price: 44.50, image: seededImg("OFC-006") },
+                    { id: "OFC-007", name: "Vertical Aluminum Laptop Dock", price: 32.99, image: seededImg("OFC-007") },
+                    { id: "OFC-008", name: "Smart E-Ink Digital Notebook", price: 279.00, image: seededImg("OFC-008") },
+                    { id: "OFC-009", name: "Quiet Personal Desk Fan", price: 28.99, image: seededImg("OFC-009") },
+                    { id: "OFC-010", name: "Magnetic Modular Desk Organizer", price: 49.00, image: seededImg("OFC-010") }
+                ]
+            }
+        ];
+
         // Shopping Cart Logic
         let cartItemCount = 0;
-        function addToCart() {
+        let toastTimer = null;
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("visible");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("visible"), 2000);
+        }
+
+        function addToCart(itemName) {
             cartItemCount++;
-            document.getElementById('cart-count').innerText = cartItemCount;
-            alert("Item added to your cart!");
+            document.getElementById("cart-count").textContent = cartItemCount;
+            showToast(`Added "${itemName}" to cart`);
         }
 
-        // Navigation Logic
-        function showHome() {
-            // 1. Hide all sections
-            let sections = document.querySelectorAll('.view-section');
-            sections.forEach(section => section.classList.add('hidden'));
-            
-            // 2. Show only the home view
-            document.getElementById('home-view').classList.remove('hidden');
-            
-            // 3. Scroll to top
-            window.scrollTo(0,0);
+        function formatPrice(amount) {
+            return `$${amount.toFixed(2)}`;
         }
 
-        function showCategory(categoryId) {
-            // 1. Hide all sections
-            let sections = document.querySelectorAll('.view-section');
-            sections.forEach(section => section.classList.add('hidden'));
-            
-            // 2. Show the specific category that was clicked
-            document.getElementById(categoryId).classList.remove('hidden');
-            
-            // 3. Scroll to top
-            window.scrollTo(0,0);
+        // Render Category Grid on Home View
+        function renderCategories() {
+            const grid = document.getElementById("categories-grid");
+            grid.innerHTML = "";
+
+            CATALOG.forEach((category) => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.onclick = () => showCategory(category.id);
+
+                const img = document.createElement("img");
+                img.src = category.image;
+                img.alt = category.name;
+                img.className = "card-image";
+                img.loading = "lazy";
+                img.onerror = () => { img.onerror = null; img.src = FALLBACK_SVG; };
+
+                const title = document.createElement("h3");
+                title.textContent = category.name;
+
+                const desc = document.createElement("p");
+                desc.textContent = category.description;
+
+                const count = document.createElement("div");
+                count.className = "item-count";
+                count.textContent = `${category.items.length} items`;
+
+                card.append(img, title, desc, count);
+                grid.appendChild(card);
+            });
         }
+
+        // Render Product Cards for Selected Category
+        function renderCategoryProducts(category) {
+            document.getElementById("category-title").textContent = category.name;
+            document.getElementById("category-description").textContent = category.description;
+
+            const grid = document.getElementById("products-grid");
+            grid.innerHTML = "";
+
+            category.items.forEach((item) => {
+                const card = document.createElement("div");
+                card.className = "card product-card";
+                card.dataset.sku = item.id;
+
+                const img = document.createElement("img");
+                img.src = item.image;
+                img.alt = item.name;
+                img.className = "card-image";
+                img.loading = "lazy";
+                img.onerror = () => { img.onerror = null; img.src = FALLBACK_SVG; };
+
+                const sku = document.createElement("div");
+                sku.className = "sku";
+                sku.textContent = `SKU: ${item.id}`;
+
+                const title = document.createElement("h3");
+                title.textContent = item.name;
+
+                const price = document.createElement("div");
+                price.className = "price";
+                price.textContent = formatPrice(item.price);
+
+                const btn = document.createElement("button");
+                btn.className = "action-btn";
+                btn.textContent = "Add to Cart";
+                btn.onclick = () => addToCart(item.name);
+
+                card.append(img, sku, title, price, btn);
+                grid.appendChild(card);
+            });
+        }
+
+        // Navigation Logic (with URL hash support)
+        function showHome(updateHash = true) {
+            document.getElementById("category-view").classList.add("hidden");
+            document.getElementById("home-view").classList.remove("hidden");
+            if (updateHash && window.location.hash) {
+                history.pushState(null, "", window.location.pathname + window.location.search);
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function showCategory(categoryId, updateHash = true) {
+            const category = CATALOG.find((c) => c.id === categoryId);
+            if (!category) {
+                showHome(false);
+                return;
+            }
+            renderCategoryProducts(category);
+            document.getElementById("home-view").classList.add("hidden");
+            document.getElementById("category-view").classList.remove("hidden");
+            if (updateHash && window.location.hash !== `#${categoryId}`) {
+                history.pushState(null, "", `#${categoryId}`);
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function syncFromHash() {
+            const hashId = window.location.hash.replace(/^#/, "");
+            if (hashId) {
+                showCategory(hashId, false);
+            } else {
+                showHome(false);
+            }
+        }
+
+        // Initialize
+        renderCategories();
+        syncFromHash();
+        window.addEventListener("hashchange", syncFromHash);
+        window.addEventListener("popstate", syncFromHash);
     </script>
 
 </body>
