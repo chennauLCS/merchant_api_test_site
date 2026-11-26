@@ -310,8 +310,6 @@
             ? "https://chennaulcs.github.io/merchant_api_test_site/"
             : window.location.origin + window.location.pathname;
 
-        const seededImg = (seed) => `https://picsum.photos/seed/${encodeURIComponent(seed)}/500/350`;
-
         const FALLBACK_SVG =
             "data:image/svg+xml;utf8," +
             encodeURIComponent(
@@ -320,6 +318,137 @@
                 '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" ' +
                 'fill="#2c3e50" font-family="sans-serif" font-size="22">TechHaven Product</text></svg>'
             );
+
+        // Tailored studio-style vector artwork for every category & product
+        const ARTWORK = {
+            // Audio & Sound
+            headphones: '<path d="M170 215v-45a80 80 0 0 1 160 0v45" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/><rect x="148" y="185" width="36" height="78" rx="16" fill="#334155"/><rect x="316" y="185" width="36" height="78" rx="16" fill="#334155"/><rect x="176" y="193" width="12" height="62" rx="6" fill="ACCENT"/><rect x="312" y="193" width="12" height="62" rx="6" fill="ACCENT"/>',
+            speaker_portable: '<rect x="155" y="125" width="190" height="105" rx="48" fill="#1e293b"/><rect x="170" y="138" width="160" height="79" rx="36" fill="#334155"/><circle cx="215" cy="177" r="24" fill="#0f172a" stroke="ACCENT" stroke-width="4"/><circle cx="285" cy="177" r="24" fill="#0f172a" stroke="ACCENT" stroke-width="4"/><circle cx="250" cy="116" r="5" fill="ACCENT"/>',
+            soundbar: '<rect x="95" y="185" width="230" height="38" rx="10" fill="#1e293b"/><line x1="115" y1="204" x2="305" y2="204" stroke="ACCENT" stroke-width="3" stroke-dasharray="6 6"/><rect x="342" y="120" width="66" height="105" rx="10" fill="#334155"/><circle cx="375" cy="172" r="22" fill="#0f172a" stroke="ACCENT" stroke-width="4"/>',
+            microphone: '<rect x="224" y="88" width="52" height="92" rx="26" fill="#334155"/><line x1="232" y1="112" x2="268" y2="112" stroke="ACCENT" stroke-width="3"/><line x1="232" y1="126" x2="268" y2="126" stroke="ACCENT" stroke-width="3"/><line x1="232" y1="140" x2="268" y2="140" stroke="ACCENT" stroke-width="3"/><path d="M206 150v12a44 44 0 0 0 88 0v-12" fill="none" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/><line x1="250" y1="206" x2="250" y2="250" stroke="#1e293b" stroke-width="8"/><rect x="210" y="246" width="80" height="14" rx="7" fill="#1e293b"/>',
+            bookshelf_speakers: '<rect x="135" y="95" width="95" height="160" rx="10" fill="#334155"/><circle cx="182" cy="138" r="18" fill="#0f172a" stroke="ACCENT" stroke-width="4"/><circle cx="182" cy="204" r="30" fill="#0f172a" stroke="ACCENT" stroke-width="4"/><rect x="270" y="95" width="95" height="160" rx="10" fill="#334155"/><circle cx="318" cy="138" r="18" fill="#0f172a" stroke="ACCENT" stroke-width="4"/><circle cx="318" cy="204" r="30" fill="#0f172a" stroke="ACCENT" stroke-width="4"/>',
+            neckband: '<path d="M185 105c-35 55-20 135 65 135s100-80 65-135" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/><circle cx="185" cy="105" r="12" fill="ACCENT"/><circle cx="315" cy="105" r="12" fill="ACCENT"/><circle cx="205" cy="145" r="11" fill="#334155"/><circle cx="295" cy="145" r="11" fill="#334155"/>',
+            dac_amp: '<rect x="135" y="135" width="230" height="88" rx="10" fill="#1e293b"/><circle cx="315" cy="179" r="24" fill="#334155" stroke="ACCENT" stroke-width="4"/><line x1="315" y1="179" x2="328" y2="165" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="178" cy="179" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/><rect x="208" y="163" width="62" height="32" rx="4" fill="#0f172a"/><rect x="216" y="175" width="44" height="8" rx="2" fill="ACCENT"/>',
+            shower_speaker: '<path d="M235 95a15 15 0 0 1 30 0v18h-30z" fill="none" stroke="#475569" stroke-width="6"/><circle cx="250" cy="182" r="68" fill="#1e293b"/><circle cx="250" cy="182" r="52" fill="#334155" stroke="ACCENT" stroke-width="4"/><circle cx="250" cy="182" r="18" fill="ACCENT"/><path d="M342 135c0 0 12 16 12 24a12 12 0 1 1-24 0c0-8 12-24 12-24z" fill="ACCENT" opacity="0.7"/>',
+
+            // Wearables
+            gps_watch: '<rect x="220" y="72" width="60" height="206" rx="14" fill="#334155"/><circle cx="250" cy="175" r="56" fill="#1e293b" stroke="ACCENT" stroke-width="6"/><circle cx="250" cy="175" r="42" fill="#0f172a"/><path d="M225 182l14-20 12 12 18-24" fill="none" stroke="ACCENT" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+            smart_ring: '<ellipse cx="250" cy="175" rx="68" ry="52" fill="none" stroke="#334155" stroke-width="24"/><ellipse cx="250" cy="175" rx="68" ry="52" fill="none" stroke="ACCENT" stroke-width="4" stroke-dasharray="16 12"/><circle cx="250" cy="123" r="5" fill="#fff"/>',
+            vr_headset: '<path d="M145 155c0-35 210-35 210 0" fill="none" stroke="#475569" stroke-width="10"/><rect x="148" y="138" width="204" height="92" rx="34" fill="#1e293b"/><rect x="166" y="154" width="168" height="58" rx="22" fill="#0f172a" stroke="ACCENT" stroke-width="4"/><circle cx="212" cy="183" r="12" fill="ACCENT" opacity="0.7"/><circle cx="288" cy="183" r="12" fill="ACCENT" opacity="0.7"/>',
+            smart_glasses: '<rect x="128" y="148" width="102" height="60" rx="18" fill="#1e293b" stroke="ACCENT" stroke-width="4"/><rect x="270" y="148" width="102" height="60" rx="18" fill="#1e293b" stroke="ACCENT" stroke-width="4"/><path d="M230 172h40" stroke="#1e293b" stroke-width="8"/><line x1="128" y1="162" x2="102" y2="152" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/><line x1="372" y1="162" x2="398" y2="152" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>',
+            kids_watch: '<rect x="222" y="75" width="56" height="200" rx="14" fill="ACCENT"/><rect x="200" y="125" width="100" height="100" rx="22" fill="#1e293b"/><rect x="212" y="137" width="76" height="76" rx="14" fill="#0f172a"/><circle cx="250" cy="168" r="12" fill="ACCENT"/><path d="M250 198l-10-18h20z" fill="ACCENT"/>',
+            hr_strap: '<rect x="108" y="156" width="284" height="38" rx="19" fill="#334155"/><rect x="205" y="140" width="90" height="70" rx="16" fill="#1e293b" stroke="ACCENT" stroke-width="4"/><path d="M222 175h14l8-16 10 30 8-14h16" fill="none" stroke="ACCENT" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+            analog_watch: '<rect x="224" y="75" width="52" height="200" rx="10" fill="#475569"/><circle cx="250" cy="175" r="54" fill="#f8fafc" stroke="#1e293b" stroke-width="8"/><line x1="250" y1="175" x2="250" y2="142" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/><line x1="250" y1="175" x2="276" y2="175" stroke="ACCENT" stroke-width="4" stroke-linecap="round"/><circle cx="250" cy="175" r="5" fill="#1e293b"/>',
+            ar_glasses: '<path d="M126 146h104v56a24 24 0 0 1-24 24h-56a24 24 0 0 1-24-24z" fill="ACCENT" opacity="0.22" stroke="#1e293b" stroke-width="5"/><path d="M270 146h104v56a24 24 0 0 1-24 24h-56a24 24 0 0 1-24-24z" fill="ACCENT" opacity="0.22" stroke="#1e293b" stroke-width="5"/><path d="M230 164h40" stroke="#1e293b" stroke-width="6"/><rect x="150" y="168" width="46" height="10" rx="3" fill="ACCENT"/><rect x="294" y="168" width="46" height="10" rx="3" fill="ACCENT"/>',
+
+            // Computing & Accessories
+            mouse: '<rect x="195" y="92" width="110" height="168" rx="55" fill="#1e293b"/><line x1="250" y1="92" x2="250" y2="168" stroke="#475569" stroke-width="3"/><rect x="242" y="120" width="16" height="34" rx="8" fill="ACCENT"/>',
+            dock: '<rect x="115" y="148" width="270" height="58" rx="10" fill="#334155"/><rect x="135" y="168" width="26" height="16" rx="3" fill="#0f172a"/><rect x="172" y="168" width="26" height="16" rx="3" fill="#0f172a"/><rect x="210" y="170" width="22" height="12" rx="6" fill="ACCENT"/><rect x="244" y="170" width="22" height="12" rx="6" fill="ACCENT"/><rect x="278" y="168" width="30" height="16" rx="3" fill="#0f172a"/><circle cx="352" cy="177" r="6" fill="ACCENT"/>',
+            webcam: '<rect x="152" y="128" width="196" height="66" rx="33" fill="#1e293b"/><circle cx="250" cy="161" r="24" fill="#0f172a" stroke="ACCENT" stroke-width="5"/><circle cx="250" cy="161" r="9" fill="ACCENT"/><path d="M210 194l-16 38h112l-16-38z" fill="#475569"/>',
+            laptop_stand: '<path d="M140 232h220" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/><path d="M168 230l42-105h130l-42 105" fill="none" stroke="#334155" stroke-width="10" stroke-linejoin="round"/><line x1="150" y1="192" x2="345" y2="118" stroke="ACCENT" stroke-width="10" stroke-linecap="round"/>',
+            portable_monitor: '<rect x="112" y="102" width="276" height="156" rx="10" fill="#1e293b"/><rect x="124" y="114" width="252" height="132" rx="4" fill="#0f172a"/><path d="M144 218l55-52 38 28 52-58 65 82z" fill="ACCENT" opacity="0.45"/>',
+            numpad: '<rect x="172" y="88" width="156" height="178" rx="14" fill="#1e293b"/><rect x="190" y="110" width="26" height="24" rx="4" fill="#475569"/><rect x="224" y="110" width="26" height="24" rx="4" fill="#475569"/><rect x="258" y="110" width="26" height="24" rx="4" fill="#475569"/><rect x="292" y="110" width="20" height="24" rx="4" fill="ACCENT"/><rect x="190" y="144" width="26" height="24" rx="4" fill="#475569"/><rect x="224" y="144" width="26" height="24" rx="4" fill="#475569"/><rect x="258" y="144" width="26" height="24" rx="4" fill="#475569"/><rect x="292" y="144" width="20" height="58" rx="4" fill="ACCENT"/><rect x="190" y="178" width="26" height="24" rx="4" fill="#475569"/><rect x="224" y="178" width="26" height="24" rx="4" fill="#475569"/><rect x="258" y="178" width="26" height="24" rx="4" fill="#475569"/><rect x="190" y="212" width="60" height="24" rx="4" fill="#475569"/><rect x="258" y="212" width="54" height="24" rx="4" fill="ACCENT"/>',
+            cable: '<circle cx="250" cy="175" r="64" fill="none" stroke="#1e293b" stroke-width="12"/><circle cx="250" cy="175" r="46" fill="none" stroke="#475569" stroke-width="8"/><rect x="132" y="158" width="38" height="20" rx="5" fill="ACCENT"/><rect x="112" y="163" width="22" height="10" rx="2" fill="#94a3b8"/><rect x="330" y="172" width="38" height="20" rx="5" fill="ACCENT"/><rect x="366" y="177" width="22" height="10" rx="2" fill="#94a3b8"/>',
+            trackpad: '<polygon points="150,118 350,118 378,232 122,232" fill="#e2e8f0" stroke="#334155" stroke-width="6" stroke-linejoin="round"/><circle cx="250" cy="175" r="22" fill="none" stroke="ACCENT" stroke-width="4"/>',
+
+            // Smart Home & IoT
+            smart_home: '<path d="M135 175L250 86l115 89v82a10 10 0 0 1-10 10H145a10 10 0 0 1-10-10z" fill="#1e293b"/><path d="M216 190a48 48 0 0 1 68 0" fill="none" stroke="ACCENT" stroke-width="6" stroke-linecap="round"/><path d="M230 206a28 28 0 0 1 40 0" fill="none" stroke="ACCENT" stroke-width="6" stroke-linecap="round"/><circle cx="250" cy="224" r="7" fill="ACCENT"/>',
+            thermostat: '<circle cx="250" cy="175" r="78" fill="#cbd5e1"/><circle cx="250" cy="175" r="66" fill="#0f172a"/><circle cx="250" cy="175" r="54" fill="none" stroke="ACCENT" stroke-width="6" stroke-dasharray="220 120"/><text x="250" y="186" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="38" font-weight="bold">72°</text>',
+            doorbell: '<rect x="198" y="80" width="104" height="190" rx="24" fill="#1e293b"/><circle cx="250" cy="134" r="24" fill="#0f172a" stroke="#64748b" stroke-width="4"/><circle cx="250" cy="134" r="8" fill="ACCENT"/><circle cx="250" cy="214" r="22" fill="#334155" stroke="ACCENT" stroke-width="5"/>',
+            smart_bulb: '<path d="M250 84a56 56 0 0 0-34 100v22h68v-22a56 56 0 0 0-34-100z" fill="ACCENT" opacity="0.25" stroke="ACCENT" stroke-width="6"/><rect x="220" y="206" width="60" height="22" rx="4" fill="#334155"/><rect x="228" y="230" width="44" height="16" rx="6" fill="#64748b"/>',
+            security_cam: '<circle cx="250" cy="148" r="52" fill="#f8fafc" stroke="#1e293b" stroke-width="6"/><circle cx="250" cy="148" r="24" fill="#0f172a"/><circle cx="250" cy="148" r="9" fill="ACCENT"/><rect x="205" y="204" width="90" height="42" rx="14" fill="#1e293b"/>',
+            smart_lock: '<rect x="192" y="82" width="116" height="186" rx="22" fill="#1e293b"/><circle cx="250" cy="142" r="26" fill="none" stroke="ACCENT" stroke-width="5"/><circle cx="250" cy="142" r="14" fill="none" stroke="ACCENT" stroke-width="4"/><rect x="222" y="192" width="56" height="44" rx="8" fill="#334155"/>',
+            smart_plug: '<rect x="172" y="114" width="156" height="122" rx="26" fill="#f8fafc" stroke="#1e293b" stroke-width="6"/><rect x="218" y="148" width="12" height="28" rx="3" fill="#1e293b"/><rect x="270" y="148" width="12" height="28" rx="3" fill="#1e293b"/><circle cx="250" cy="198" r="9" fill="#1e293b"/><circle cx="304" cy="175" r="7" fill="ACCENT"/>',
+            smart_hub: '<ellipse cx="250" cy="202" rx="92" ry="34" fill="#1e293b"/><ellipse cx="250" cy="186" rx="92" ry="34" fill="#334155"/><circle cx="250" cy="186" r="12" fill="ACCENT"/><path d="M210 132a56 56 0 0 1 80 0" fill="none" stroke="ACCENT" stroke-width="5" stroke-linecap="round"/><path d="M226 150a34 34 0 0 1 48 0" fill="none" stroke="ACCENT" stroke-width="5" stroke-linecap="round"/>',
+            robot_vacuum: '<circle cx="250" cy="175" r="78" fill="#1e293b"/><circle cx="250" cy="175" r="64" fill="#334155"/><circle cx="250" cy="160" r="20" fill="#0f172a" stroke="ACCENT" stroke-width="4"/><rect x="234" y="206" width="32" height="8" rx="4" fill="ACCENT"/>',
+            air_monitor: '<rect x="165" y="102" width="170" height="148" rx="18" fill="#1e293b"/><rect x="182" y="120" width="136" height="86" rx="8" fill="#0f172a"/><path d="M202 184a48 48 0 0 1 96 0" fill="none" stroke="ACCENT" stroke-width="8" stroke-linecap="round"/><circle cx="250" cy="184" r="7" fill="#fff"/>',
+            smart_blinds: '<rect x="145" y="92" width="210" height="20" rx="8" fill="#1e293b"/><rect x="155" y="122" width="190" height="14" rx="4" fill="#cbd5e1"/><rect x="155" y="148" width="190" height="14" rx="4" fill="#cbd5e1"/><rect x="155" y="174" width="190" height="14" rx="4" fill="#cbd5e1"/><rect x="155" y="200" width="190" height="14" rx="4" fill="#cbd5e1"/><rect x="155" y="226" width="190" height="14" rx="4" fill="ACCENT"/>',
+
+            // Gaming Gear
+            controller: '<path d="M168 134h164c26 0 46 28 52 72 4 24-18 40-38 26l-28-20H182l-28 20c-20 14-42-2-38-26 6-44 26-72 52-72z" fill="#1e293b"/><circle cx="192" cy="170" r="14" fill="#334155" stroke="ACCENT" stroke-width="4"/><circle cx="308" cy="162" r="7" fill="ACCENT"/><circle cx="324" cy="176" r="7" fill="ACCENT"/><circle cx="292" cy="176" r="7" fill="#94a3b8"/><circle cx="308" cy="190" r="7" fill="#94a3b8"/>',
+            gaming_mouse: '<rect x="195" y="90" width="110" height="170" rx="52" fill="#0f172a" stroke="ACCENT" stroke-width="5"/><rect x="242" y="118" width="16" height="34" rx="8" fill="ACCENT"/><circle cx="235" cy="195" r="6" fill="#334155"/><circle cx="265" cy="195" r="6" fill="#334155"/><circle cx="250" cy="215" r="6" fill="#334155"/>',
+            keyboard_rgb: '<rect x="104" y="130" width="292" height="96" rx="12" fill="#0f172a" stroke="ACCENT" stroke-width="4"/><rect x="122" y="148" width="256" height="14" rx="3" fill="#334155"/><rect x="122" y="170" width="256" height="14" rx="3" fill="#334155"/><rect x="122" y="192" width="180" height="14" rx="3" fill="ACCENT"/><rect x="312" y="192" width="66" height="14" rx="3" fill="#334155"/>',
+            gaming_headset: '<path d="M170 202v-36a80 80 0 0 1 160 0v36" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/><rect x="148" y="175" width="38" height="74" rx="14" fill="#0f172a" stroke="ACCENT" stroke-width="4"/><rect x="314" y="175" width="38" height="74" rx="14" fill="#0f172a" stroke="ACCENT" stroke-width="4"/><path d="M168 242c10 24 38 26 62 22" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round"/><circle cx="236" cy="264" r="6" fill="ACCENT"/>',
+            desk_mat: '<polygon points="105,136 395,136 420,224 80,224" fill="#0f172a" stroke="ACCENT" stroke-width="5" stroke-linejoin="round"/><line x1="130" y1="180" x2="370" y2="180" stroke="ACCENT" stroke-width="2" opacity="0.4"/>',
+            curved_monitor: '<path d="M108 106q142 22 284 0v126q-142-22-284 0z" fill="#0f172a" stroke="ACCENT" stroke-width="5"/><line x1="250" y1="224" x2="250" y2="254" stroke="#334155" stroke-width="10"/><path d="M196 262l54-12 54 12" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round"/>',
+            capture_card: '<rect x="148" y="132" width="204" height="86" rx="14" fill="#0f172a" stroke="#334155" stroke-width="4"/><circle cx="188" cy="175" r="10" fill="#ef4444"/><rect x="220" y="165" width="98" height="20" rx="4" fill="ACCENT" opacity="0.8"/>',
+            stream_deck: '<rect x="155" y="108" width="190" height="134" rx="16" fill="#1e293b"/><rect x="178" y="128" width="38" height="38" rx="8" fill="ACCENT"/><rect x="231" y="128" width="38" height="38" rx="8" fill="#334155"/><rect x="284" y="128" width="38" height="38" rx="8" fill="ACCENT"/><rect x="178" y="180" width="38" height="38" rx="8" fill="#334155"/><rect x="231" y="180" width="38" height="38" rx="8" fill="ACCENT"/><rect x="284" y="180" width="38" height="38" rx="8" fill="#334155"/>',
+            headset_stand: '<line x1="250" y1="95" x2="250" y2="232" stroke="#334155" stroke-width="12" stroke-linecap="round"/><path d="M214 98h72" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/><rect x="175" y="228" width="150" height="24" rx="10" fill="#0f172a" stroke="ACCENT" stroke-width="4"/>',
+            handheld_console: '<rect x="106" y="126" width="288" height="102" rx="36" fill="#1e293b"/><rect x="166" y="140" width="168" height="74" rx="8" fill="#0f172a" stroke="ACCENT" stroke-width="3"/><circle cx="136" cy="166" r="10" fill="ACCENT"/><circle cx="364" cy="166" r="10" fill="ACCENT"/><circle cx="364" cy="192" r="7" fill="#64748b"/>',
+
+            // Cameras & Photography
+            camera: '<rect x="135" y="118" width="230" height="132" rx="16" fill="#1e293b"/><rect x="195" y="96" width="84" height="26" rx="8" fill="#334155"/><circle cx="250" cy="184" r="44" fill="#0f172a" stroke="ACCENT" stroke-width="6"/><circle cx="250" cy="184" r="20" fill="#334155"/><circle cx="332" cy="144" r="7" fill="ACCENT"/>',
+            action_cam: '<rect x="172" y="114" width="156" height="122" rx="20" fill="#1e293b"/><circle cx="272" cy="175" r="34" fill="#0f172a" stroke="ACCENT" stroke-width="5"/><rect x="192" y="150" width="36" height="36" rx="6" fill="#334155"/>',
+            gimbal: '<rect x="210" y="102" width="80" height="48" rx="8" fill="#0f172a" stroke="ACCENT" stroke-width="4"/><path d="M250 150v36" stroke="#475569" stroke-width="8"/><rect x="234" y="186" width="32" height="76" rx="14" fill="#1e293b"/><circle cx="250" cy="212" r="7" fill="ACCENT"/>',
+            tripod: '<rect x="226" y="94" width="48" height="22" rx="6" fill="ACCENT"/><line x1="250" y1="116" x2="250" y2="254" stroke="#334155" stroke-width="8"/><line x1="250" y1="122" x2="178" y2="258" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/><line x1="250" y1="122" x2="322" y2="258" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>',
+            ring_light: '<circle cx="250" cy="150" r="64" fill="none" stroke="ACCENT" stroke-width="14"/><rect x="238" y="132" width="24" height="40" rx="4" fill="#1e293b"/><line x1="250" y1="214" x2="250" y2="262" stroke="#334155" stroke-width="8"/>',
+            vlog_cam: '<rect x="156" y="134" width="168" height="106" rx="14" fill="#1e293b"/><rect x="108" y="154" width="46" height="66" rx="6" fill="#0f172a" stroke="ACCENT" stroke-width="3"/><circle cx="256" cy="187" r="32" fill="#0f172a" stroke="ACCENT" stroke-width="5"/><ellipse cx="220" cy="120" rx="22" ry="14" fill="#64748b"/>',
+            lav_mic: '<rect x="155" y="124" width="70" height="96" rx="14" fill="#1e293b" stroke="ACCENT" stroke-width="4"/><rect x="275" y="124" width="70" height="96" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="4"/><circle cx="190" cy="156" r="10" fill="ACCENT"/><rect x="292" y="144" width="36" height="24" rx="4" fill="#0f172a"/>',
+            camera_lens: '<rect x="172" y="102" width="156" height="148" rx="18" fill="#1e293b"/><line x1="172" y1="142" x2="328" y2="142" stroke="ACCENT" stroke-width="6"/><line x1="172" y1="210" x2="328" y2="210" stroke="#475569" stroke-width="6"/><circle cx="250" cy="176" r="24" fill="#0f172a" stroke="#64748b" stroke-width="4"/>',
+            backpack: '<rect x="174" y="100" width="152" height="162" rx="34" fill="#334155"/><path d="M220 100v-14a30 30 0 0 1 60 0v14" fill="none" stroke="#1e293b" stroke-width="8"/><rect x="196" y="156" width="108" height="82" rx="14" fill="#1e293b"/><line x1="196" y1="184" x2="304" y2="184" stroke="ACCENT" stroke-width="5"/>',
+            pocket_printer: '<rect x="158" y="106" width="184" height="96" rx="16" fill="#1e293b"/><rect x="194" y="182" width="112" height="76" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/><rect x="206" y="194" width="88" height="48" fill="ACCENT" opacity="0.6"/>',
+
+            // Networking & Wi-Fi
+            router: '<line x1="158" y1="175" x2="142" y2="96" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/><line x1="220" y1="175" x2="214" y2="92" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/><line x1="280" y1="175" x2="286" y2="92" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/><line x1="342" y1="175" x2="358" y2="96" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/><rect x="128" y="174" width="244" height="58" rx="12" fill="#1e293b"/><circle cx="164" cy="203" r="6" fill="ACCENT"/><circle cx="188" cy="203" r="6" fill="ACCENT"/><circle cx="212" cy="203" r="6" fill="#22c55e"/>',
+            mesh_wifi: '<rect x="130" y="125" width="66" height="114" rx="22" fill="#f8fafc" stroke="#1e293b" stroke-width="5"/><rect x="217" y="106" width="66" height="133" rx="22" fill="#f8fafc" stroke="#1e293b" stroke-width="5"/><rect x="304" y="125" width="66" height="114" rx="22" fill="#f8fafc" stroke="#1e293b" stroke-width="5"/><circle cx="163" cy="215" r="5" fill="ACCENT"/><circle cx="250" cy="215" r="6" fill="ACCENT"/><circle cx="337" cy="215" r="5" fill="ACCENT"/>',
+            network_switch: '<rect x="108" y="144" width="284" height="64" rx="10" fill="#1e293b"/><rect x="128" y="166" width="22" height="22" rx="3" fill="#0f172a" stroke="ACCENT" stroke-width="2"/><rect x="158" y="166" width="22" height="22" rx="3" fill="#0f172a" stroke="ACCENT" stroke-width="2"/><rect x="188" y="166" width="22" height="22" rx="3" fill="#0f172a" stroke="ACCENT" stroke-width="2"/><rect x="218" y="166" width="22" height="22" rx="3" fill="#0f172a" stroke="ACCENT" stroke-width="2"/><rect x="248" y="166" width="22" height="22" rx="3" fill="#0f172a" stroke="ACCENT" stroke-width="2"/><rect x="278" y="166" width="22" height="22" rx="3" fill="#0f172a" stroke="ACCENT" stroke-width="2"/><rect x="308" y="166" width="22" height="22" rx="3" fill="#0f172a" stroke="ACCENT" stroke-width="2"/><rect x="338" y="166" width="22" height="22" rx="3" fill="#0f172a" stroke="ACCENT" stroke-width="2"/>',
+            ethernet_adapter: '<rect x="120" y="164" width="44" height="22" rx="6" fill="#475569"/><line x1="164" y1="175" x2="224" y2="175" stroke="#1e293b" stroke-width="8"/><rect x="224" y="148" width="144" height="54" rx="10" fill="#1e293b"/><rect x="322" y="162" width="28" height="26" rx="4" fill="ACCENT"/>',
+            travel_router: '<line x1="192" y1="142" x2="176" y2="96" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/><line x1="308" y1="142" x2="324" y2="96" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/><rect x="172" y="140" width="156" height="96" rx="18" fill="#1e293b"/><path d="M222 184a38 38 0 0 1 56 0" fill="none" stroke="ACCENT" stroke-width="5" stroke-linecap="round"/><circle cx="250" cy="202" r="6" fill="ACCENT"/>',
+            wifi_extender: '<line x1="186" y1="140" x2="172" y2="90" stroke="#334155" stroke-width="8" stroke-linecap="round"/><line x1="314" y1="140" x2="328" y2="90" stroke="#334155" stroke-width="8" stroke-linecap="round"/><rect x="188" y="128" width="124" height="122" rx="20" fill="#f8fafc" stroke="#1e293b" stroke-width="5"/><circle cx="250" cy="188" r="14" fill="ACCENT"/>',
+            modem: '<rect x="196" y="88" width="108" height="174" rx="18" fill="#1e293b"/><circle cx="250" cy="126" r="6" fill="ACCENT"/><circle cx="250" cy="148" r="6" fill="ACCENT"/><circle cx="250" cy="170" r="6" fill="#22c55e"/><circle cx="250" cy="192" r="6" fill="#94a3b8"/>',
+            ethernet_cable: '<circle cx="250" cy="175" r="58" fill="none" stroke="ACCENT" stroke-width="11"/><rect x="126" y="156" width="44" height="26" rx="4" fill="#1e293b"/><rect x="330" y="168" width="44" height="26" rx="4" fill="#1e293b"/>',
+            powerline: '<rect x="140" y="114" width="90" height="122" rx="14" fill="#f8fafc" stroke="#1e293b" stroke-width="5"/><rect x="270" y="114" width="90" height="122" rx="14" fill="#f8fafc" stroke="#1e293b" stroke-width="5"/><path d="M234 175h32" stroke="ACCENT" stroke-width="6" stroke-dasharray="6 4"/><circle cx="185" cy="154" r="8" fill="ACCENT"/><circle cx="315" cy="154" r="8" fill="ACCENT"/>',
+            hotspot: '<rect x="166" y="112" width="168" height="126" rx="22" fill="#1e293b"/><rect x="186" y="132" width="128" height="86" rx="10" fill="#0f172a"/><text x="250" y="186" text-anchor="middle" fill="ACCENT" font-family="sans-serif" font-size="34" font-weight="bold">5G</text>',
+
+            // Storage & Memory
+            nvme_ssd: '<rect x="108" y="138" width="284" height="74" rx="8" fill="#0f172a"/><rect x="108" y="148" width="24" height="54" fill="#f59e0b"/><rect x="150" y="152" width="54" height="46" rx="4" fill="#334155"/><rect x="218" y="152" width="54" height="46" rx="4" fill="#334155"/><rect x="286" y="152" width="84" height="46" rx="4" fill="ACCENT"/>',
+            portable_ssd: '<rect x="156" y="116" width="188" height="118" rx="22" fill="#1e293b"/><line x1="184" y1="146" x2="316" y2="146" stroke="#475569" stroke-width="6" stroke-linecap="round"/><line x1="184" y1="168" x2="316" y2="168" stroke="#475569" stroke-width="6" stroke-linecap="round"/><line x1="184" y1="190" x2="316" y2="190" stroke="ACCENT" stroke-width="6" stroke-linecap="round"/>',
+            desktop_hdd: '<rect x="186" y="88" width="128" height="174" rx="14" fill="#1e293b"/><rect x="206" y="108" width="88" height="134" rx="6" fill="#334155"/><circle cx="250" cy="222" r="6" fill="ACCENT"/>',
+            microsd: '<path d="M196 100h108v152H196v-64l-14-14v-28l14-14z" fill="#1e293b"/><rect x="212" y="122" width="76" height="40" rx="4" fill="ACCENT"/>',
+            flash_drive: '<rect x="122" y="156" width="44" height="38" rx="4" fill="#94a3b8"/><rect x="164" y="144" width="172" height="62" rx="12" fill="#1e293b"/><rect x="336" y="162" width="38" height="26" rx="6" fill="#94a3b8"/><rect x="208" y="166" width="84" height="18" rx="4" fill="ACCENT"/>',
+            nas: '<rect x="156" y="96" width="188" height="158" rx="14" fill="#1e293b"/><rect x="178" y="118" width="58" height="114" rx="6" fill="#334155"/><rect x="252" y="118" width="58" height="114" rx="6" fill="#334155"/><circle cx="326" cy="134" r="5" fill="ACCENT"/><circle cx="326" cy="154" r="5" fill="#22c55e"/>',
+            ram_kit: '<rect x="106" y="118" width="288" height="44" rx="6" fill="#1e293b" stroke="ACCENT" stroke-width="3"/><rect x="106" y="182" width="288" height="44" rx="6" fill="#1e293b" stroke="ACCENT" stroke-width="3"/><line x1="126" y1="162" x2="374" y2="162" stroke="#f59e0b" stroke-width="5"/><line x1="126" y1="226" x2="374" y2="226" stroke="#f59e0b" stroke-width="5"/>',
+            ssd_enclosure: '<rect x="126" y="130" width="248" height="90" rx="14" fill="#334155"/><line x1="150" y1="152" x2="350" y2="152" stroke="#1e293b" stroke-width="6"/><line x1="150" y1="175" x2="350" y2="175" stroke="#1e293b" stroke-width="6"/><line x1="150" y1="198" x2="350" y2="198" stroke="ACCENT" stroke-width="6"/>',
+            card_reader: '<rect x="140" y="140" width="220" height="72" rx="12" fill="#1e293b"/><rect x="166" y="168" width="66" height="14" rx="3" fill="ACCENT"/><rect x="252" y="170" width="38" height="10" rx="3" fill="#94a3b8"/>',
+            sd_card: '<path d="M190 96h96l34 34v124H190z" fill="#1e293b"/><rect x="208" y="150" width="94" height="82" rx="6" fill="ACCENT"/>',
+
+            // Mobile & Charging
+            gan_charger: '<rect x="176" y="110" width="148" height="134" rx="22" fill="#1e293b"/><rect x="202" y="140" width="28" height="12" rx="6" fill="ACCENT"/><rect x="202" y="164" width="28" height="12" rx="6" fill="ACCENT"/><rect x="202" y="188" width="28" height="12" rx="6" fill="ACCENT"/><rect x="202" y="212" width="32" height="12" rx="3" fill="#94a3b8"/><path d="M276 140l-16 32h16l-10 34 26-42h-16z" fill="ACCENT"/>',
+            power_bank: '<rect x="150" y="108" width="200" height="134" rx="20" fill="#1e293b"/><rect x="176" y="138" width="84" height="44" rx="8" fill="#0f172a"/><text x="218" y="168" text-anchor="middle" fill="ACCENT" font-family="sans-serif" font-size="22" font-weight="bold">100%</text><rect x="292" y="146" width="32" height="12" rx="6" fill="#64748b"/><rect x="292" y="170" width="32" height="12" rx="6" fill="#64748b"/>',
+            charging_stand: '<rect x="164" y="230" width="172" height="22" rx="10" fill="#1e293b"/><line x1="250" y1="230" x2="250" y2="146" stroke="#334155" stroke-width="14"/><circle cx="250" cy="140" r="44" fill="#1e293b" stroke="ACCENT" stroke-width="5"/><circle cx="250" cy="140" r="24" fill="none" stroke="ACCENT" stroke-width="4"/>',
+            car_mount: '<circle cx="250" cy="156" r="56" fill="#1e293b" stroke="ACCENT" stroke-width="6"/><circle cx="250" cy="156" r="30" fill="none" stroke="#94a3b8" stroke-width="4"/><path d="M226 212l24 44 24-44z" fill="#334155"/>',
+            charging_pad: '<ellipse cx="250" cy="186" rx="100" ry="40" fill="#1e293b"/><ellipse cx="250" cy="176" rx="100" ry="40" fill="#334155"/><ellipse cx="250" cy="176" rx="52" ry="20" fill="none" stroke="ACCENT" stroke-width="5"/>',
+            car_charger: '<path d="M214 102h72l-16 146h-40z" fill="#1e293b"/><rect x="206" y="96" width="88" height="32" rx="10" fill="#334155" stroke="ACCENT" stroke-width="4"/><circle cx="236" cy="112" r="5" fill="ACCENT"/><circle cx="264" cy="112" r="5" fill="ACCENT"/>',
+            travel_adapter: '<rect x="178" y="106" width="144" height="138" rx="20" fill="#1e293b"/><rect x="210" y="134" width="22" height="34" rx="4" fill="#f8fafc"/><rect x="268" y="134" width="22" height="34" rx="4" fill="#f8fafc"/><rect x="234" y="186" width="32" height="16" rx="4" fill="ACCENT"/>',
+            surge_strip: '<rect x="96" y="144" width="308" height="62" rx="12" fill="#f8fafc" stroke="#1e293b" stroke-width="5"/><rect x="116" y="162" width="24" height="26" rx="4" fill="#ef4444"/><circle cx="176" cy="175" r="12" fill="#334155"/><circle cx="222" cy="175" r="12" fill="#334155"/><circle cx="268" cy="175" r="12" fill="#334155"/><circle cx="314" cy="175" r="12" fill="#334155"/><circle cx="360" cy="175" r="12" fill="ACCENT"/>',
+            dry_pouch: '<rect x="190" y="102" width="120" height="162" rx="18" fill="ACCENT" opacity="0.2" stroke="#1e293b" stroke-width="5"/><rect x="184" y="92" width="132" height="22" rx="8" fill="#1e293b"/><rect x="208" y="128" width="84" height="120" rx="10" fill="#334155"/>',
+
+            // Office & Ergonomics
+            standing_desk: '<rect x="114" y="136" width="272" height="18" rx="6" fill="#1e293b"/><line x1="158" y1="154" x2="158" y2="250" stroke="#334155" stroke-width="12"/><line x1="342" y1="154" x2="342" y2="250" stroke="#334155" stroke-width="12"/><rect x="206" y="92" width="88" height="40" rx="6" fill="ACCENT"/>',
+            monitor_arm: '<rect x="112" y="104" width="120" height="76" rx="8" fill="#1e293b" stroke="ACCENT" stroke-width="4"/><rect x="268" y="104" width="120" height="76" rx="8" fill="#1e293b" stroke="ACCENT" stroke-width="4"/><path d="M172 180l78 44 78-44" fill="none" stroke="#475569" stroke-width="10" stroke-linejoin="round"/><line x1="250" y1="224" x2="250" y2="258" stroke="#1e293b" stroke-width="12"/>',
+            light_bar: '<rect x="122" y="114" width="256" height="22" rx="11" fill="#1e293b"/><polygon points="148,136 352,136 392,248 108,248" fill="ACCENT" opacity="0.22"/>',
+            cable_tray: '<rect x="120" y="134" width="260" height="74" rx="10" fill="none" stroke="#1e293b" stroke-width="6"/><line x1="140" y1="158" x2="360" y2="158" stroke="ACCENT" stroke-width="5"/><line x1="140" y1="180" x2="360" y2="180" stroke="#475569" stroke-width="5"/>',
+            footrest: '<path d="M138 228c16-66 208-66 224 0z" fill="#1e293b"/><path d="M168 206c38-22 126-22 164 0" fill="none" stroke="ACCENT" stroke-width="6" stroke-linecap="round"/>',
+            lumbar_cushion: '<rect x="166" y="104" width="168" height="142" rx="48" fill="#334155"/><path d="M196 146c36 16 72 16 108 0" fill="none" stroke="ACCENT" stroke-width="6" stroke-linecap="round"/><path d="M196 190c36 16 72 16 108 0" fill="none" stroke="ACCENT" stroke-width="6" stroke-linecap="round"/>',
+            vertical_dock: '<rect x="234" y="88" width="32" height="148" rx="8" fill="#334155"/><rect x="172" y="210" width="156" height="36" rx="12" fill="#1e293b" stroke="ACCENT" stroke-width="4"/>',
+            eink_tablet: '<rect x="164" y="88" width="152" height="180" rx="12" fill="#f8fafc" stroke="#1e293b" stroke-width="6"/><line x1="190" y1="128" x2="290" y2="128" stroke="#94a3b8" stroke-width="4"/><line x1="190" y1="154" x2="270" y2="154" stroke="#94a3b8" stroke-width="4"/><line x1="190" y1="180" x2="282" y2="180" stroke="ACCENT" stroke-width="4"/><line x1="336" y1="110" x2="336" y2="238" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>',
+            desk_fan: '<circle cx="250" cy="156" r="64" fill="none" stroke="#1e293b" stroke-width="8"/><circle cx="250" cy="156" r="14" fill="ACCENT"/><path d="M250 142c-16-28 16-44 26-16M262 162c28 12 18 44-8 28M238 162c-28 12-38-20-12-30" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round"/><rect x="206" y="230" width="88" height="16" rx="8" fill="#1e293b"/>',
+            desk_organizer: '<rect x="130" y="138" width="240" height="96" rx="12" fill="#1e293b"/><rect x="148" y="156" width="62" height="60" rx="6" fill="#334155"/><rect x="222" y="156" width="62" height="60" rx="6" fill="ACCENT" opacity="0.8"/><rect x="296" y="156" width="56" height="60" rx="6" fill="#334155"/>'
+        };
+
+        const productSvg = (artKey, accent, bgStart = "#f8fafc", bgEnd = "#e2e8f0") => {
+            const body = (ARTWORK[artKey] || "").replace(/ACCENT/g, accent);
+            const svg =
+                `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="350" viewBox="0 0 500 350">` +
+                `<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">` +
+                `<stop offset="0%" stop-color="${bgStart}"/><stop offset="100%" stop-color="${bgEnd}"/>` +
+                `</linearGradient></defs>` +
+                `<rect width="500" height="350" fill="url(#bg)"/>` +
+                `<ellipse cx="250" cy="278" rx="115" ry="14" fill="#94a3b8" opacity="0.25"/>` +
+                body +
+                `</svg>`;
+            return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+        };
 
         // 10 Categories x 10 Products (100 total items)
         const CATALOG = [
@@ -331,14 +460,14 @@
                 items: [
                     { id: "AUD-001", name: "Wireless Headphones", price: 199.99, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80" },
                     { id: "AUD-002", name: "True Wireless Earbuds", price: 129.00, image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80" },
-                    { id: "AUD-003", name: "Portable Bluetooth Speaker", price: 79.99, image: seededImg("AUD-003") },
-                    { id: "AUD-004", name: "Studio Monitor Headphones", price: 249.00, image: seededImg("AUD-004") },
-                    { id: "AUD-005", name: "Dolby Soundbar 2.1", price: 299.99, image: seededImg("AUD-005") },
-                    { id: "AUD-006", name: "USB Condenser Microphone", price: 119.50, image: seededImg("AUD-006") },
-                    { id: "AUD-007", name: "Hi-Fi Bookshelf Speakers", price: 349.00, image: seededImg("AUD-007") },
-                    { id: "AUD-008", name: "ANC Neckband Earphones", price: 64.99, image: seededImg("AUD-008") },
-                    { id: "AUD-009", name: "Desktop DAC & Headphone Amp", price: 159.00, image: seededImg("AUD-009") },
-                    { id: "AUD-010", name: "Waterproof Shower Speaker", price: 39.99, image: seededImg("AUD-010") }
+                    { id: "AUD-003", name: "Portable Bluetooth Speaker", price: 79.99, image: productSvg("speaker_portable", "#2563eb", "#eff6ff", "#dbeafe") },
+                    { id: "AUD-004", name: "Studio Monitor Headphones", price: 249.00, image: productSvg("headphones", "#2563eb", "#eff6ff", "#dbeafe") },
+                    { id: "AUD-005", name: "Dolby Soundbar 2.1", price: 299.99, image: productSvg("soundbar", "#2563eb", "#eff6ff", "#dbeafe") },
+                    { id: "AUD-006", name: "USB Condenser Microphone", price: 119.50, image: productSvg("microphone", "#2563eb", "#eff6ff", "#dbeafe") },
+                    { id: "AUD-007", name: "Hi-Fi Bookshelf Speakers", price: 349.00, image: productSvg("bookshelf_speakers", "#2563eb", "#eff6ff", "#dbeafe") },
+                    { id: "AUD-008", name: "ANC Neckband Earphones", price: 64.99, image: productSvg("neckband", "#2563eb", "#eff6ff", "#dbeafe") },
+                    { id: "AUD-009", name: "Desktop DAC & Headphone Amp", price: 159.00, image: productSvg("dac_amp", "#2563eb", "#eff6ff", "#dbeafe") },
+                    { id: "AUD-010", name: "Waterproof Shower Speaker", price: 39.99, image: productSvg("shower_speaker", "#2563eb", "#eff6ff", "#dbeafe") }
                 ]
             },
             {
@@ -349,14 +478,14 @@
                 items: [
                     { id: "WRB-001", name: "Pro Smart Watch", price: 149.50, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" },
                     { id: "WRB-002", name: "Active Fitness Band", price: 49.99, image: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=500&q=80" },
-                    { id: "WRB-003", name: "GPS Running Watch", price: 229.00, image: seededImg("WRB-003") },
-                    { id: "WRB-004", name: "Titanium Smart Ring", price: 279.00, image: seededImg("WRB-004") },
-                    { id: "WRB-005", name: "Standalone VR Headset", price: 399.99, image: seededImg("WRB-005") },
-                    { id: "WRB-006", name: "Smart Audio Sunglasses", price: 189.00, image: seededImg("WRB-006") },
-                    { id: "WRB-007", name: "Kids GPS Tracker Watch", price: 79.00, image: seededImg("WRB-007") },
-                    { id: "WRB-008", name: "Chest Strap Heart Rate Monitor", price: 69.50, image: seededImg("WRB-008") },
-                    { id: "WRB-009", name: "Hybrid Analog Smartwatch", price: 169.00, image: seededImg("WRB-009") },
-                    { id: "WRB-010", name: "AR Display Glasses", price: 329.00, image: seededImg("WRB-010") }
+                    { id: "WRB-003", name: "GPS Running Watch", price: 229.00, image: productSvg("gps_watch", "#0d9488", "#f0fdfa", "#ccfbf1") },
+                    { id: "WRB-004", name: "Titanium Smart Ring", price: 279.00, image: productSvg("smart_ring", "#0d9488", "#f0fdfa", "#ccfbf1") },
+                    { id: "WRB-005", name: "Standalone VR Headset", price: 399.99, image: productSvg("vr_headset", "#0d9488", "#f0fdfa", "#ccfbf1") },
+                    { id: "WRB-006", name: "Smart Audio Sunglasses", price: 189.00, image: productSvg("smart_glasses", "#0d9488", "#f0fdfa", "#ccfbf1") },
+                    { id: "WRB-007", name: "Kids GPS Tracker Watch", price: 79.00, image: productSvg("kids_watch", "#0d9488", "#f0fdfa", "#ccfbf1") },
+                    { id: "WRB-008", name: "Chest Strap Heart Rate Monitor", price: 69.50, image: productSvg("hr_strap", "#0d9488", "#f0fdfa", "#ccfbf1") },
+                    { id: "WRB-009", name: "Hybrid Analog Smartwatch", price: 169.00, image: productSvg("analog_watch", "#0d9488", "#f0fdfa", "#ccfbf1") },
+                    { id: "WRB-010", name: "AR Display Glasses", price: 329.00, image: productSvg("ar_glasses", "#0d9488", "#f0fdfa", "#ccfbf1") }
                 ]
             },
             {
@@ -367,140 +496,140 @@
                 items: [
                     { id: "CMP-001", name: "Mechanical Keyboard", price: 89.00, image: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=500&q=80" },
                     { id: "CMP-002", name: "4K Ultra Monitor", price: 320.00, image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&q=80" },
-                    { id: "CMP-003", name: "Ergonomic Wireless Mouse", price: 59.99, image: seededImg("CMP-003") },
-                    { id: "CMP-004", name: "10-in-1 USB-C Docking Station", price: 114.99, image: seededImg("CMP-004") },
-                    { id: "CMP-005", name: "4K Autofocus Webcam", price: 129.99, image: seededImg("CMP-005") },
-                    { id: "CMP-006", name: "Aluminum Laptop Cooling Stand", price: 44.50, image: seededImg("CMP-006") },
-                    { id: "CMP-007", name: "Portable 15.6\" USB-C Monitor", price: 189.00, image: seededImg("CMP-007") },
-                    { id: "CMP-008", name: "Bluetooth Numeric Keypad", price: 29.99, image: seededImg("CMP-008") },
-                    { id: "CMP-009", name: "Thunderbolt 4 Cable (2m)", price: 49.00, image: seededImg("CMP-009") },
-                    { id: "CMP-010", name: "Compact Wireless Trackpad", price: 99.00, image: seededImg("CMP-010") }
+                    { id: "CMP-003", name: "Ergonomic Wireless Mouse", price: 59.99, image: productSvg("mouse", "#4f46e5", "#eef2ff", "#e0e7ff") },
+                    { id: "CMP-004", name: "10-in-1 USB-C Docking Station", price: 114.99, image: productSvg("dock", "#4f46e5", "#eef2ff", "#e0e7ff") },
+                    { id: "CMP-005", name: "4K Autofocus Webcam", price: 129.99, image: productSvg("webcam", "#4f46e5", "#eef2ff", "#e0e7ff") },
+                    { id: "CMP-006", name: "Aluminum Laptop Cooling Stand", price: 44.50, image: productSvg("laptop_stand", "#4f46e5", "#eef2ff", "#e0e7ff") },
+                    { id: "CMP-007", name: "Portable 15.6\" USB-C Monitor", price: 189.00, image: productSvg("portable_monitor", "#4f46e5", "#eef2ff", "#e0e7ff") },
+                    { id: "CMP-008", name: "Bluetooth Numeric Keypad", price: 29.99, image: productSvg("numpad", "#4f46e5", "#eef2ff", "#e0e7ff") },
+                    { id: "CMP-009", name: "Thunderbolt 4 Cable (2m)", price: 49.00, image: productSvg("cable", "#4f46e5", "#eef2ff", "#e0e7ff") },
+                    { id: "CMP-010", name: "Compact Wireless Trackpad", price: 99.00, image: productSvg("trackpad", "#4f46e5", "#eef2ff", "#e0e7ff") }
                 ]
             },
             {
                 id: "smart-home",
                 name: "Smart Home & IoT",
                 description: "Thermostats, security cameras, lighting, and hubs.",
-                image: seededImg("cat-smart-home"),
+                image: productSvg("smart_home", "#16a34a", "#f0fdf4", "#dcfce7"),
                 items: [
-                    { id: "SMH-001", name: "Smart Wi-Fi Thermostat", price: 139.00, image: seededImg("SMH-001") },
-                    { id: "SMH-002", name: "2K Video Doorbell", price: 119.99, image: seededImg("SMH-002") },
-                    { id: "SMH-003", name: "RGB Smart LED Bulb (4-Pack)", price: 44.99, image: seededImg("SMH-003") },
-                    { id: "SMH-004", name: "Indoor Pan/Tilt Security Camera", price: 54.99, image: seededImg("SMH-004") },
-                    { id: "SMH-005", name: "Fingerprint Smart Door Lock", price: 179.00, image: seededImg("SMH-005") },
-                    { id: "SMH-006", name: "Mini Smart Plug (4-Pack)", price: 29.99, image: seededImg("SMH-006") },
-                    { id: "SMH-007", name: "Matter Smart Home Hub", price: 89.99, image: seededImg("SMH-007") },
-                    { id: "SMH-008", name: "Robot Vacuum & Mop", price: 349.00, image: seededImg("SMH-008") },
-                    { id: "SMH-009", name: "Smart Air Quality Monitor", price: 74.50, image: seededImg("SMH-009") },
-                    { id: "SMH-010", name: "Motorized Smart Blinds Kit", price: 149.00, image: seededImg("SMH-010") }
+                    { id: "SMH-001", name: "Smart Wi-Fi Thermostat", price: 139.00, image: productSvg("thermostat", "#16a34a", "#f0fdf4", "#dcfce7") },
+                    { id: "SMH-002", name: "2K Video Doorbell", price: 119.99, image: productSvg("doorbell", "#16a34a", "#f0fdf4", "#dcfce7") },
+                    { id: "SMH-003", name: "RGB Smart LED Bulb (4-Pack)", price: 44.99, image: productSvg("smart_bulb", "#16a34a", "#f0fdf4", "#dcfce7") },
+                    { id: "SMH-004", name: "Indoor Pan/Tilt Security Camera", price: 54.99, image: productSvg("security_cam", "#16a34a", "#f0fdf4", "#dcfce7") },
+                    { id: "SMH-005", name: "Fingerprint Smart Door Lock", price: 179.00, image: productSvg("smart_lock", "#16a34a", "#f0fdf4", "#dcfce7") },
+                    { id: "SMH-006", name: "Mini Smart Plug (4-Pack)", price: 29.99, image: productSvg("smart_plug", "#16a34a", "#f0fdf4", "#dcfce7") },
+                    { id: "SMH-007", name: "Matter Smart Home Hub", price: 89.99, image: productSvg("smart_hub", "#16a34a", "#f0fdf4", "#dcfce7") },
+                    { id: "SMH-008", name: "Robot Vacuum & Mop", price: 349.00, image: productSvg("robot_vacuum", "#16a34a", "#f0fdf4", "#dcfce7") },
+                    { id: "SMH-009", name: "Smart Air Quality Monitor", price: 74.50, image: productSvg("air_monitor", "#16a34a", "#f0fdf4", "#dcfce7") },
+                    { id: "SMH-010", name: "Motorized Smart Blinds Kit", price: 149.00, image: productSvg("smart_blinds", "#16a34a", "#f0fdf4", "#dcfce7") }
                 ]
             },
             {
                 id: "gaming",
                 name: "Gaming Gear",
                 description: "Esports mice, headsets, controllers, and streaming gear.",
-                image: seededImg("cat-gaming"),
+                image: productSvg("controller", "#9333ea", "#faf5ff", "#f3e8ff"),
                 items: [
-                    { id: "GAM-001", name: "Ultralight Esports Mouse", price: 79.99, image: seededImg("GAM-001") },
-                    { id: "GAM-002", name: "75% Hot-Swap Gaming Keyboard", price: 129.00, image: seededImg("GAM-002") },
-                    { id: "GAM-003", name: "7.1 Surround Gaming Headset", price: 99.99, image: seededImg("GAM-003") },
-                    { id: "GAM-004", name: "Pro Wireless Game Controller", price: 69.99, image: seededImg("GAM-004") },
-                    { id: "GAM-005", name: "Extended RGB Desk Mat", price: 34.99, image: seededImg("GAM-005") },
-                    { id: "GAM-006", name: "240Hz Curved Gaming Monitor", price: 379.00, image: seededImg("GAM-006") },
-                    { id: "GAM-007", name: "4K60 HDMI Capture Card", price: 159.99, image: seededImg("GAM-007") },
-                    { id: "GAM-008", name: "Programmable Stream Deck Mini", price: 94.50, image: seededImg("GAM-008") },
-                    { id: "GAM-009", name: "Headset Stand with USB Hub", price: 39.99, image: seededImg("GAM-009") },
-                    { id: "GAM-010", name: "Handheld Cloud Gaming Console", price: 299.00, image: seededImg("GAM-010") }
+                    { id: "GAM-001", name: "Ultralight Esports Mouse", price: 79.99, image: productSvg("gaming_mouse", "#9333ea", "#faf5ff", "#f3e8ff") },
+                    { id: "GAM-002", name: "75% Hot-Swap Gaming Keyboard", price: 129.00, image: productSvg("keyboard_rgb", "#9333ea", "#faf5ff", "#f3e8ff") },
+                    { id: "GAM-003", name: "7.1 Surround Gaming Headset", price: 99.99, image: productSvg("gaming_headset", "#9333ea", "#faf5ff", "#f3e8ff") },
+                    { id: "GAM-004", name: "Pro Wireless Game Controller", price: 69.99, image: productSvg("controller", "#9333ea", "#faf5ff", "#f3e8ff") },
+                    { id: "GAM-005", name: "Extended RGB Desk Mat", price: 34.99, image: productSvg("desk_mat", "#9333ea", "#faf5ff", "#f3e8ff") },
+                    { id: "GAM-006", name: "240Hz Curved Gaming Monitor", price: 379.00, image: productSvg("curved_monitor", "#9333ea", "#faf5ff", "#f3e8ff") },
+                    { id: "GAM-007", name: "4K60 HDMI Capture Card", price: 159.99, image: productSvg("capture_card", "#9333ea", "#faf5ff", "#f3e8ff") },
+                    { id: "GAM-008", name: "Programmable Stream Deck Mini", price: 94.50, image: productSvg("stream_deck", "#9333ea", "#faf5ff", "#f3e8ff") },
+                    { id: "GAM-009", name: "Headset Stand with USB Hub", price: 39.99, image: productSvg("headset_stand", "#9333ea", "#faf5ff", "#f3e8ff") },
+                    { id: "GAM-010", name: "Handheld Cloud Gaming Console", price: 299.00, image: productSvg("handheld_console", "#9333ea", "#faf5ff", "#f3e8ff") }
                 ]
             },
             {
                 id: "cameras",
                 name: "Cameras & Photography",
                 description: "Mirrorless cameras, gimbals, lenses, and studio lighting.",
-                image: seededImg("cat-cameras"),
+                image: productSvg("camera", "#ea580c", "#fff7ed", "#ffedd5"),
                 items: [
-                    { id: "CAM-001", name: "Mirrorless 4K Digital Camera", price: 799.00, image: seededImg("CAM-001") },
-                    { id: "CAM-002", name: "Waterproof 5K Action Camera", price: 289.99, image: seededImg("CAM-002") },
-                    { id: "CAM-003", name: "3-Axis Smartphone Gimbal", price: 109.00, image: seededImg("CAM-003") },
-                    { id: "CAM-004", name: "Carbon Fiber Travel Tripod", price: 139.50, image: seededImg("CAM-004") },
-                    { id: "CAM-005", name: "12\" Bi-Color LED Ring Light", price: 49.99, image: seededImg("CAM-005") },
-                    { id: "CAM-006", name: "Compact Vlogging Camera", price: 499.00, image: seededImg("CAM-006") },
-                    { id: "CAM-007", name: "Wireless Lavalier Mic Kit", price: 89.00, image: seededImg("CAM-007") },
-                    { id: "CAM-008", name: "50mm f/1.8 Prime Lens", price: 219.00, image: seededImg("CAM-008") },
-                    { id: "CAM-009", name: "Weatherproof Camera Backpack", price: 94.99, image: seededImg("CAM-009") },
-                    { id: "CAM-010", name: "Instant Film Pocket Printer", price: 119.00, image: seededImg("CAM-010") }
+                    { id: "CAM-001", name: "Mirrorless 4K Digital Camera", price: 799.00, image: productSvg("camera", "#ea580c", "#fff7ed", "#ffedd5") },
+                    { id: "CAM-002", name: "Waterproof 5K Action Camera", price: 289.99, image: productSvg("action_cam", "#ea580c", "#fff7ed", "#ffedd5") },
+                    { id: "CAM-003", name: "3-Axis Smartphone Gimbal", price: 109.00, image: productSvg("gimbal", "#ea580c", "#fff7ed", "#ffedd5") },
+                    { id: "CAM-004", name: "Carbon Fiber Travel Tripod", price: 139.50, image: productSvg("tripod", "#ea580c", "#fff7ed", "#ffedd5") },
+                    { id: "CAM-005", name: "12\" Bi-Color LED Ring Light", price: 49.99, image: productSvg("ring_light", "#ea580c", "#fff7ed", "#ffedd5") },
+                    { id: "CAM-006", name: "Compact Vlogging Camera", price: 499.00, image: productSvg("vlog_cam", "#ea580c", "#fff7ed", "#ffedd5") },
+                    { id: "CAM-007", name: "Wireless Lavalier Mic Kit", price: 89.00, image: productSvg("lav_mic", "#ea580c", "#fff7ed", "#ffedd5") },
+                    { id: "CAM-008", name: "50mm f/1.8 Prime Lens", price: 219.00, image: productSvg("camera_lens", "#ea580c", "#fff7ed", "#ffedd5") },
+                    { id: "CAM-009", name: "Weatherproof Camera Backpack", price: 94.99, image: productSvg("backpack", "#ea580c", "#fff7ed", "#ffedd5") },
+                    { id: "CAM-010", name: "Instant Film Pocket Printer", price: 119.00, image: productSvg("pocket_printer", "#ea580c", "#fff7ed", "#ffedd5") }
                 ]
             },
             {
                 id: "networking",
                 name: "Networking & Wi-Fi",
                 description: "Routers, mesh systems, switches, and hotspots.",
-                image: seededImg("cat-networking"),
+                image: productSvg("router", "#0284c7", "#f0f9ff", "#e0f2fe"),
                 items: [
-                    { id: "NET-001", name: "Wi-Fi 6E Tri-Band Router", price: 249.99, image: seededImg("NET-001") },
-                    { id: "NET-002", name: "Whole-Home Mesh Wi-Fi (3-Pack)", price: 299.00, image: seededImg("NET-002") },
-                    { id: "NET-003", name: "8-Port Gigabit Managed Switch", price: 59.99, image: seededImg("NET-003") },
-                    { id: "NET-004", name: "USB-C to 2.5GbE Adapter", price: 34.99, image: seededImg("NET-004") },
-                    { id: "NET-005", name: "Portable Travel Wi-Fi 6 Router", price: 79.50, image: seededImg("NET-005") },
-                    { id: "NET-006", name: "Dual-Band Wi-Fi Range Extender", price: 44.99, image: seededImg("NET-006") },
-                    { id: "NET-007", name: "DOCSIS 3.1 Cable Modem", price: 149.00, image: seededImg("NET-007") },
-                    { id: "NET-008", name: "Cat8 Braided Ethernet Cable (15ft)", price: 19.99, image: seededImg("NET-008") },
-                    { id: "NET-009", name: "Powerline Ethernet Adapter Kit", price: 64.99, image: seededImg("NET-009") },
-                    { id: "NET-010", name: "5G Unlocked Mobile Hotspot", price: 219.00, image: seededImg("NET-010") }
+                    { id: "NET-001", name: "Wi-Fi 6E Tri-Band Router", price: 249.99, image: productSvg("router", "#0284c7", "#f0f9ff", "#e0f2fe") },
+                    { id: "NET-002", name: "Whole-Home Mesh Wi-Fi (3-Pack)", price: 299.00, image: productSvg("mesh_wifi", "#0284c7", "#f0f9ff", "#e0f2fe") },
+                    { id: "NET-003", name: "8-Port Gigabit Managed Switch", price: 59.99, image: productSvg("network_switch", "#0284c7", "#f0f9ff", "#e0f2fe") },
+                    { id: "NET-004", name: "USB-C to 2.5GbE Adapter", price: 34.99, image: productSvg("ethernet_adapter", "#0284c7", "#f0f9ff", "#e0f2fe") },
+                    { id: "NET-005", name: "Portable Travel Wi-Fi 6 Router", price: 79.50, image: productSvg("travel_router", "#0284c7", "#f0f9ff", "#e0f2fe") },
+                    { id: "NET-006", name: "Dual-Band Wi-Fi Range Extender", price: 44.99, image: productSvg("wifi_extender", "#0284c7", "#f0f9ff", "#e0f2fe") },
+                    { id: "NET-007", name: "DOCSIS 3.1 Cable Modem", price: 149.00, image: productSvg("modem", "#0284c7", "#f0f9ff", "#e0f2fe") },
+                    { id: "NET-008", name: "Cat8 Braided Ethernet Cable (15ft)", price: 19.99, image: productSvg("ethernet_cable", "#0284c7", "#f0f9ff", "#e0f2fe") },
+                    { id: "NET-009", name: "Powerline Ethernet Adapter Kit", price: 64.99, image: productSvg("powerline", "#0284c7", "#f0f9ff", "#e0f2fe") },
+                    { id: "NET-010", name: "5G Unlocked Mobile Hotspot", price: 219.00, image: productSvg("hotspot", "#0284c7", "#f0f9ff", "#e0f2fe") }
                 ]
             },
             {
                 id: "storage",
                 name: "Storage & Memory",
                 description: "NVMe SSDs, portable drives, NAS enclosures, and SD cards.",
-                image: seededImg("cat-storage"),
+                image: productSvg("nvme_ssd", "#475569", "#f8fafc", "#e2e8f0"),
                 items: [
-                    { id: "STR-001", name: "2TB NVMe M.2 Gen4 SSD", price: 149.99, image: seededImg("STR-001") },
-                    { id: "STR-002", name: "1TB Rugged Portable SSD", price: 109.00, image: seededImg("STR-002") },
-                    { id: "STR-003", name: "4TB External Desktop HDD", price: 99.50, image: seededImg("STR-003") },
-                    { id: "STR-004", name: "512GB UHS-I microSDXC Card", price: 44.99, image: seededImg("STR-004") },
-                    { id: "STR-005", name: "256GB Dual USB-C/A Flash Drive", price: 32.99, image: seededImg("STR-005") },
-                    { id: "STR-006", name: "2-Bay Personal Cloud NAS", price: 269.00, image: seededImg("STR-006") },
-                    { id: "STR-007", name: "32GB DDR5-6000 RAM Kit", price: 114.99, image: seededImg("STR-007") },
-                    { id: "STR-008", name: "Tool-Free NVMe SSD Enclosure", price: 29.99, image: seededImg("STR-008") },
-                    { id: "STR-009", name: "UHS-II Multi-Card USB-C Reader", price: 24.99, image: seededImg("STR-009") },
-                    { id: "STR-010", name: "128GB High-Endurance SD Card", price: 27.50, image: seededImg("STR-010") }
+                    { id: "STR-001", name: "2TB NVMe M.2 Gen4 SSD", price: 149.99, image: productSvg("nvme_ssd", "#475569", "#f8fafc", "#e2e8f0") },
+                    { id: "STR-002", name: "1TB Rugged Portable SSD", price: 109.00, image: productSvg("portable_ssd", "#475569", "#f8fafc", "#e2e8f0") },
+                    { id: "STR-003", name: "4TB External Desktop HDD", price: 99.50, image: productSvg("desktop_hdd", "#475569", "#f8fafc", "#e2e8f0") },
+                    { id: "STR-004", name: "512GB UHS-I microSDXC Card", price: 44.99, image: productSvg("microsd", "#475569", "#f8fafc", "#e2e8f0") },
+                    { id: "STR-005", name: "256GB Dual USB-C/A Flash Drive", price: 32.99, image: productSvg("flash_drive", "#475569", "#f8fafc", "#e2e8f0") },
+                    { id: "STR-006", name: "2-Bay Personal Cloud NAS", price: 269.00, image: productSvg("nas", "#475569", "#f8fafc", "#e2e8f0") },
+                    { id: "STR-007", name: "32GB DDR5-6000 RAM Kit", price: 114.99, image: productSvg("ram_kit", "#475569", "#f8fafc", "#e2e8f0") },
+                    { id: "STR-008", name: "Tool-Free NVMe SSD Enclosure", price: 29.99, image: productSvg("ssd_enclosure", "#475569", "#f8fafc", "#e2e8f0") },
+                    { id: "STR-009", name: "UHS-II Multi-Card USB-C Reader", price: 24.99, image: productSvg("card_reader", "#475569", "#f8fafc", "#e2e8f0") },
+                    { id: "STR-010", name: "128GB High-Endurance SD Card", price: 27.50, image: productSvg("sd_card", "#475569", "#f8fafc", "#e2e8f0") }
                 ]
             },
             {
                 id: "mobile",
                 name: "Mobile & Charging",
                 description: "GaN chargers, power banks, cables, and mounts.",
-                image: seededImg("cat-mobile"),
+                image: productSvg("gan_charger", "#d97706", "#fffbeb", "#fef3c7"),
                 items: [
-                    { id: "MOB-001", name: "100W 4-Port GaN Wall Charger", price: 59.99, image: seededImg("MOB-001") },
-                    { id: "MOB-002", name: "20,000mAh PD Power Bank", price: 49.99, image: seededImg("MOB-002") },
-                    { id: "MOB-003", name: "3-in-1 Magnetic Charging Stand", price: 74.99, image: seededImg("MOB-003") },
-                    { id: "MOB-004", name: "Magnetic Wireless Car Mount", price: 39.50, image: seededImg("MOB-004") },
-                    { id: "MOB-005", name: "240W Braided USB-C Cable (2-Pack)", price: 19.99, image: seededImg("MOB-005") },
-                    { id: "MOB-006", name: "15W Slim Wireless Charging Pad", price: 24.99, image: seededImg("MOB-006") },
-                    { id: "MOB-007", name: "65W Dual-Port Car Charger", price: 29.99, image: seededImg("MOB-007") },
-                    { id: "MOB-008", name: "Universal Travel Power Adapter", price: 34.99, image: seededImg("MOB-008") },
-                    { id: "MOB-009", name: "10-Outlet Surge Protector Strip", price: 42.99, image: seededImg("MOB-009") },
-                    { id: "MOB-010", name: "Waterproof Phone Dry Pouch (2-Pack)", price: 16.99, image: seededImg("MOB-010") }
+                    { id: "MOB-001", name: "100W 4-Port GaN Wall Charger", price: 59.99, image: productSvg("gan_charger", "#d97706", "#fffbeb", "#fef3c7") },
+                    { id: "MOB-002", name: "20,000mAh PD Power Bank", price: 49.99, image: productSvg("power_bank", "#d97706", "#fffbeb", "#fef3c7") },
+                    { id: "MOB-003", name: "3-in-1 Magnetic Charging Stand", price: 74.99, image: productSvg("charging_stand", "#d97706", "#fffbeb", "#fef3c7") },
+                    { id: "MOB-004", name: "Magnetic Wireless Car Mount", price: 39.50, image: productSvg("car_mount", "#d97706", "#fffbeb", "#fef3c7") },
+                    { id: "MOB-005", name: "240W Braided USB-C Cable (2-Pack)", price: 19.99, image: productSvg("cable", "#d97706", "#fffbeb", "#fef3c7") },
+                    { id: "MOB-006", name: "15W Slim Wireless Charging Pad", price: 24.99, image: productSvg("charging_pad", "#d97706", "#fffbeb", "#fef3c7") },
+                    { id: "MOB-007", name: "65W Dual-Port Car Charger", price: 29.99, image: productSvg("car_charger", "#d97706", "#fffbeb", "#fef3c7") },
+                    { id: "MOB-008", name: "Universal Travel Power Adapter", price: 34.99, image: productSvg("travel_adapter", "#d97706", "#fffbeb", "#fef3c7") },
+                    { id: "MOB-009", name: "10-Outlet Surge Protector Strip", price: 42.99, image: productSvg("surge_strip", "#d97706", "#fffbeb", "#fef3c7") },
+                    { id: "MOB-010", name: "Waterproof Phone Dry Pouch (2-Pack)", price: 16.99, image: productSvg("dry_pouch", "#d97706", "#fffbeb", "#fef3c7") }
                 ]
             },
             {
                 id: "office",
                 name: "Office & Ergonomics",
                 description: "Standing desks, monitor arms, lighting, and desk organization.",
-                image: seededImg("cat-office"),
+                image: productSvg("standing_desk", "#059669", "#ecfdf5", "#d1fae5"),
                 items: [
-                    { id: "OFC-001", name: "Electric Standing Desk Converter", price: 229.00, image: seededImg("OFC-001") },
-                    { id: "OFC-002", name: "Dual Gas-Spring Monitor Arm", price: 89.99, image: seededImg("OFC-002") },
-                    { id: "OFC-003", name: "Asymmetric Monitor Light Bar", price: 54.99, image: seededImg("OFC-003") },
-                    { id: "OFC-004", name: "Under-Desk Cable Management Tray", price: 34.99, image: seededImg("OFC-004") },
-                    { id: "OFC-005", name: "Memory Foam Ergonomic Footrest", price: 39.99, image: seededImg("OFC-005") },
-                    { id: "OFC-006", name: "Adjustable Mesh Lumbar Cushion", price: 44.50, image: seededImg("OFC-006") },
-                    { id: "OFC-007", name: "Vertical Aluminum Laptop Dock", price: 32.99, image: seededImg("OFC-007") },
-                    { id: "OFC-008", name: "Smart E-Ink Digital Notebook", price: 279.00, image: seededImg("OFC-008") },
-                    { id: "OFC-009", name: "Quiet Personal Desk Fan", price: 28.99, image: seededImg("OFC-009") },
-                    { id: "OFC-010", name: "Magnetic Modular Desk Organizer", price: 49.00, image: seededImg("OFC-010") }
+                    { id: "OFC-001", name: "Electric Standing Desk Converter", price: 229.00, image: productSvg("standing_desk", "#059669", "#ecfdf5", "#d1fae5") },
+                    { id: "OFC-002", name: "Dual Gas-Spring Monitor Arm", price: 89.99, image: productSvg("monitor_arm", "#059669", "#ecfdf5", "#d1fae5") },
+                    { id: "OFC-003", name: "Asymmetric Monitor Light Bar", price: 54.99, image: productSvg("light_bar", "#059669", "#ecfdf5", "#d1fae5") },
+                    { id: "OFC-004", name: "Under-Desk Cable Management Tray", price: 34.99, image: productSvg("cable_tray", "#059669", "#ecfdf5", "#d1fae5") },
+                    { id: "OFC-005", name: "Memory Foam Ergonomic Footrest", price: 39.99, image: productSvg("footrest", "#059669", "#ecfdf5", "#d1fae5") },
+                    { id: "OFC-006", name: "Adjustable Mesh Lumbar Cushion", price: 44.50, image: productSvg("lumbar_cushion", "#059669", "#ecfdf5", "#d1fae5") },
+                    { id: "OFC-007", name: "Vertical Aluminum Laptop Dock", price: 32.99, image: productSvg("vertical_dock", "#059669", "#ecfdf5", "#d1fae5") },
+                    { id: "OFC-008", name: "Smart E-Ink Digital Notebook", price: 279.00, image: productSvg("eink_tablet", "#059669", "#ecfdf5", "#d1fae5") },
+                    { id: "OFC-009", name: "Quiet Personal Desk Fan", price: 28.99, image: productSvg("desk_fan", "#059669", "#ecfdf5", "#d1fae5") },
+                    { id: "OFC-010", name: "Magnetic Modular Desk Organizer", price: 49.00, image: productSvg("desk_organizer", "#059669", "#ecfdf5", "#d1fae5") }
                 ]
             }
         ];
