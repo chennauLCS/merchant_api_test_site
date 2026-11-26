@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="v7xmHII8RRE96KvxyK0_wNNv8MnsfoZax9UQJyou688" />
     <title>TechHaven | Sample Store</title>
+    <link id="canonical-link" rel="canonical" href="https://chennaulcs.github.io/merchant_api_test_site/" />
+    <script id="structured-data" type="application/ld+json">{}</script>
     <style>
-        /* CSS Styling */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
@@ -30,6 +31,8 @@
         .logo {
             font-size: 1.5rem;
             font-weight: bold;
+            color: white;
+            text-decoration: none;
             cursor: pointer;
         }
 
@@ -47,12 +50,10 @@
             margin: 0 auto;
         }
 
-        /* Utility class to hide sections */
         .hidden {
             display: none !important;
         }
 
-        /* Grid Layouts */
         .grid-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -60,7 +61,6 @@
             margin-top: 1.5rem;
         }
 
-        /* Cards for both Categories and Products */
         .card {
             background-color: white;
             padding: 1.5rem;
@@ -68,10 +68,11 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
             text-align: center;
             transition: transform 0.2s, box-shadow 0.2s;
-            cursor: pointer;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            color: inherit;
+            text-decoration: none;
         }
 
         .card:hover {
@@ -81,6 +82,16 @@
 
         .product-card {
             cursor: default;
+        }
+
+        .product-link {
+            color: inherit;
+            text-decoration: none;
+            display: block;
+        }
+
+        .product-link:hover h3 {
+            color: #2980b9;
         }
 
         .card-image {
@@ -98,6 +109,17 @@
             margin-bottom: 0.25rem;
         }
 
+        .stock-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e8449;
+            background-color: #eafaf1;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+        }
+
         .item-count {
             display: inline-block;
             font-size: 0.85rem;
@@ -110,7 +132,7 @@
             font-size: 1.25rem;
             color: #2c3e50;
             font-weight: bold;
-            margin: 1rem 0;
+            margin: 0.75rem 0;
         }
 
         button.action-btn {
@@ -129,7 +151,8 @@
             background-color: #2980b9;
         }
 
-        button.back-btn {
+        button.back-btn, a.back-btn {
+            display: inline-block;
             background-color: transparent;
             color: #2c3e50;
             border: 2px solid #2c3e50;
@@ -138,12 +161,85 @@
             cursor: pointer;
             font-size: 1rem;
             margin-bottom: 1rem;
+            text-decoration: none;
             transition: all 0.2s;
         }
 
-        button.back-btn:hover {
+        button.back-btn:hover, a.back-btn:hover {
             background-color: #2c3e50;
             color: white;
+        }
+
+        /* Product Detail Page (PDP) */
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 1.25rem;
+        }
+
+        .breadcrumb a {
+            color: #2980b9;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .pdp-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .pdp-image {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 6px;
+            background-color: #e2e8f0;
+        }
+
+        .pdp-details h1 {
+            margin-top: 0.25rem;
+            margin-bottom: 0.75rem;
+            color: #2c3e50;
+        }
+
+        .pdp-price {
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 1rem 0;
+        }
+
+        .pdp-meta {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 1.5rem;
+            border-top: 1px solid #ecf0f1;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .pdp-meta li {
+            padding: 0.5rem 0;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #f4f4f9;
+        }
+
+        .pdp-meta li:last-child {
+            border-bottom: none;
+        }
+
+        .pdp-meta span.label {
+            color: #7f8c8d;
         }
 
         #toast {
@@ -177,7 +273,7 @@
 <body>
 
     <header>
-        <div class="logo" onclick="showHome()">TechHaven</div>
+        <a href="./" class="logo" id="home-logo">TechHaven</a>
         <div class="cart">Cart: <span id="cart-count">0</span> items</div>
     </header>
 
@@ -188,10 +284,16 @@
         </div>
 
         <div id="category-view" class="view-section hidden">
-            <button class="back-btn" onclick="showHome()">&larr; Back to Categories</button>
+            <a href="./" class="back-btn" id="category-back-btn">&larr; Back to Categories</a>
             <h2 id="category-title"></h2>
             <p id="category-description"></p>
             <div id="products-grid" class="grid-container"></div>
+        </div>
+
+        <div id="product-view" class="view-section hidden">
+            <nav class="breadcrumb" id="pdp-breadcrumb" aria-label="Breadcrumb"></nav>
+            <a href="./" class="back-btn" id="pdp-back-btn">&larr; Back to Category</a>
+            <article class="pdp-container" id="pdp-content"></article>
         </div>
     </main>
 
@@ -202,10 +304,14 @@
     </footer>
 
     <script>
-        // Helper for placeholder photos (replace with your own product URLs anytime)
+        const STORE_BRAND = "TechHaven";
+        const STORE_CURRENCY = "USD";
+        const BASE_URL = window.location.origin === "null"
+            ? "https://chennaulcs.github.io/merchant_api_test_site/"
+            : window.location.origin + window.location.pathname;
+
         const seededImg = (seed) => `https://picsum.photos/seed/${encodeURIComponent(seed)}/500/350`;
 
-        // Fallback SVG if an external image fails to load
         const FALLBACK_SVG =
             "data:image/svg+xml;utf8," +
             encodeURIComponent(
@@ -399,6 +505,47 @@
             }
         ];
 
+        // Index products by SKU for fast lookup
+        const PRODUCT_INDEX = new Map();
+        CATALOG.forEach((category) => {
+            category.items.forEach((item) => {
+                PRODUCT_INDEX.set(item.id.toUpperCase(), {
+                    ...item,
+                    brand: item.brand || STORE_BRAND,
+                    condition: item.condition || "New",
+                    availability: item.availability || "InStock",
+                    description:
+                        item.description ||
+                        `${STORE_BRAND} ${item.name} (${item.id}) — part of our ${category.name} collection. Built for reliability and everyday performance.`,
+                    category
+                });
+            });
+        });
+
+        // URL helpers
+        const getCategoryUrl = (categoryId) => `${BASE_URL}?category=${encodeURIComponent(categoryId)}`;
+        const getProductUrl = (sku) => `${BASE_URL}?sku=${encodeURIComponent(sku)}`;
+
+        function updatePageMeta({ title, canonicalUrl, jsonLd }) {
+            document.title = title;
+            document.getElementById("canonical-link").setAttribute("href", canonicalUrl);
+            document.getElementById("structured-data").textContent = JSON.stringify(jsonLd, null, 2);
+        }
+
+        function safePushState(url) {
+            try {
+                if (window.location.href !== url) {
+                    history.pushState(null, "", url);
+                }
+            } catch (e) {
+                // Ignore pushState restrictions when opened directly via file://
+            }
+        }
+
+        function formatPrice(amount) {
+            return `$${amount.toFixed(2)}`;
+        }
+
         // Shopping Cart Logic
         let cartItemCount = 0;
         let toastTimer = null;
@@ -417,19 +564,25 @@
             showToast(`Added "${itemName}" to cart`);
         }
 
-        function formatPrice(amount) {
-            return `$${amount.toFixed(2)}`;
+        function setVisibleView(viewId) {
+            document.querySelectorAll(".view-section").forEach((el) => {
+                el.classList.toggle("hidden", el.id !== viewId);
+            });
         }
 
-        // Render Category Grid on Home View
+        // Render Home (Categories)
         function renderCategories() {
             const grid = document.getElementById("categories-grid");
             grid.innerHTML = "";
 
             CATALOG.forEach((category) => {
-                const card = document.createElement("div");
+                const card = document.createElement("a");
                 card.className = "card";
-                card.onclick = () => showCategory(category.id);
+                card.href = `?category=${encodeURIComponent(category.id)}`;
+                card.onclick = (e) => {
+                    e.preventDefault();
+                    showCategory(category.id);
+                };
 
                 const img = document.createElement("img");
                 img.src = category.image;
@@ -453,7 +606,7 @@
             });
         }
 
-        // Render Product Cards for Selected Category
+        // Render Category Product Grid
         function renderCategoryProducts(category) {
             document.getElementById("category-title").textContent = category.name;
             document.getElementById("category-description").textContent = category.description;
@@ -465,6 +618,14 @@
                 const card = document.createElement("div");
                 card.className = "card product-card";
                 card.dataset.sku = item.id;
+
+                const link = document.createElement("a");
+                link.className = "product-link";
+                link.href = `?sku=${encodeURIComponent(item.id)}`;
+                link.onclick = (e) => {
+                    e.preventDefault();
+                    showProduct(item.id);
+                };
 
                 const img = document.createElement("img");
                 img.src = item.image;
@@ -480,6 +641,12 @@
                 const title = document.createElement("h3");
                 title.textContent = item.name;
 
+                link.append(img, sku, title);
+
+                const stock = document.createElement("div");
+                stock.className = "stock-badge";
+                stock.textContent = "In Stock";
+
                 const price = document.createElement("div");
                 price.className = "price";
                 price.textContent = formatPrice(item.price);
@@ -489,50 +656,226 @@
                 btn.textContent = "Add to Cart";
                 btn.onclick = () => addToCart(item.name);
 
-                card.append(img, sku, title, price, btn);
+                card.append(link, stock, price, btn);
                 grid.appendChild(card);
             });
         }
 
-        // Navigation Logic (with URL hash support)
-        function showHome(updateHash = true) {
-            document.getElementById("category-view").classList.add("hidden");
-            document.getElementById("home-view").classList.remove("hidden");
-            if (updateHash && window.location.hash) {
-                history.pushState(null, "", window.location.pathname + window.location.search);
-            }
+        // Render Single Product Detail Page (PDP)
+        function renderProductDetail(product) {
+            const breadcrumb = document.getElementById("pdp-breadcrumb");
+            breadcrumb.innerHTML = "";
+
+            const homeLink = document.createElement("a");
+            homeLink.href = "./";
+            homeLink.textContent = "Home";
+            homeLink.onclick = (e) => { e.preventDefault(); showHome(); };
+
+            const catLink = document.createElement("a");
+            catLink.href = `?category=${encodeURIComponent(product.category.id)}`;
+            catLink.textContent = product.category.name;
+            catLink.onclick = (e) => { e.preventDefault(); showCategory(product.category.id); };
+
+            const current = document.createElement("span");
+            current.textContent = product.name;
+
+            breadcrumb.append(
+                homeLink,
+                document.createTextNode(" / "),
+                catLink,
+                document.createTextNode(" / "),
+                current
+            );
+
+            const backBtn = document.getElementById("pdp-back-btn");
+            backBtn.href = `?category=${encodeURIComponent(product.category.id)}`;
+            backBtn.textContent = `\u2190 Back to ${product.category.name}`;
+            backBtn.onclick = (e) => {
+                e.preventDefault();
+                showCategory(product.category.id);
+            };
+
+            const container = document.getElementById("pdp-content");
+            container.innerHTML = "";
+
+            const img = document.createElement("img");
+            img.src = product.image;
+            img.alt = product.name;
+            img.className = "pdp-image";
+            img.onerror = () => { img.onerror = null; img.src = FALLBACK_SVG; };
+
+            const details = document.createElement("div");
+            details.className = "pdp-details";
+
+            const stock = document.createElement("div");
+            stock.className = "stock-badge";
+            stock.textContent = "In Stock";
+
+            const heading = document.createElement("h1");
+            heading.textContent = product.name;
+
+            const price = document.createElement("div");
+            price.className = "pdp-price";
+            price.textContent = formatPrice(product.price);
+
+            const desc = document.createElement("p");
+            desc.textContent = product.description;
+
+            const metaList = document.createElement("ul");
+            metaList.className = "pdp-meta";
+            [
+                ["SKU / MPN", product.id],
+                ["Brand", product.brand],
+                ["Category", product.category.name],
+                ["Condition", product.condition],
+                ["Availability", "In Stock"],
+                ["Currency", STORE_CURRENCY]
+            ].forEach(([label, val]) => {
+                const li = document.createElement("li");
+                const lbl = document.createElement("span");
+                lbl.className = "label";
+                lbl.textContent = label;
+                const value = document.createElement("strong");
+                value.textContent = val;
+                li.append(lbl, value);
+                metaList.appendChild(li);
+            });
+
+            const btn = document.createElement("button");
+            btn.className = "action-btn";
+            btn.textContent = "Add to Cart";
+            btn.onclick = () => addToCart(product.name);
+
+            details.append(stock, heading, price, desc, metaList, btn);
+            container.append(img, details);
+        }
+
+        // Views & Routing
+        function showHome(updateUrl = true) {
+            setVisibleView("home-view");
+            if (updateUrl) safePushState(BASE_URL);
+
+            updatePageMeta({
+                title: `${STORE_BRAND} | Sample Store`,
+                canonicalUrl: BASE_URL,
+                jsonLd: {
+                    "@context": "https://schema.org",
+                    "@type": "ItemList",
+                    "name": `${STORE_BRAND} Product Catalog`,
+                    "numberOfItems": PRODUCT_INDEX.size,
+                    "itemListElement": Array.from(PRODUCT_INDEX.values()).map((product, index) => ({
+                        "@type": "ListItem",
+                        "position": index + 1,
+                        "url": getProductUrl(product.id),
+                        "name": product.name
+                    }))
+                }
+            });
             window.scrollTo(0, 0);
         }
 
-        function showCategory(categoryId, updateHash = true) {
+        function showCategory(categoryId, updateUrl = true) {
             const category = CATALOG.find((c) => c.id === categoryId);
             if (!category) {
                 showHome(false);
                 return;
             }
             renderCategoryProducts(category);
-            document.getElementById("home-view").classList.add("hidden");
-            document.getElementById("category-view").classList.remove("hidden");
-            if (updateHash && window.location.hash !== `#${categoryId}`) {
-                history.pushState(null, "", `#${categoryId}`);
-            }
+            setVisibleView("category-view");
+
+            const categoryUrl = getCategoryUrl(category.id);
+            if (updateUrl) safePushState(categoryUrl);
+
+            updatePageMeta({
+                title: `${category.name} | ${STORE_BRAND}`,
+                canonicalUrl: categoryUrl,
+                jsonLd: {
+                    "@context": "https://schema.org",
+                    "@type": "ItemList",
+                    "name": category.name,
+                    "description": category.description,
+                    "numberOfItems": category.items.length,
+                    "itemListElement": category.items.map((item, index) => ({
+                        "@type": "ListItem",
+                        "position": index + 1,
+                        "url": getProductUrl(item.id),
+                        "name": item.name
+                    }))
+                }
+            });
             window.scrollTo(0, 0);
         }
 
-        function syncFromHash() {
-            const hashId = window.location.hash.replace(/^#/, "");
-            if (hashId) {
-                showCategory(hashId, false);
+        function showProduct(sku, updateUrl = true) {
+            const product = PRODUCT_INDEX.get(String(sku).toUpperCase());
+            if (!product) {
+                showHome(false);
+                return;
+            }
+            renderProductDetail(product);
+            setVisibleView("product-view");
+
+            const productUrl = getProductUrl(product.id);
+            if (updateUrl) safePushState(productUrl);
+
+            updatePageMeta({
+                title: `${product.name} (${product.id}) | ${STORE_BRAND}`,
+                canonicalUrl: productUrl,
+                jsonLd: {
+                    "@context": "https://schema.org/",
+                    "@type": "Product",
+                    "sku": product.id,
+                    "mpn": product.id,
+                    "name": product.name,
+                    "image": [product.image],
+                    "description": product.description,
+                    "category": product.category.name,
+                    "brand": {
+                        "@type": "Brand",
+                        "name": product.brand
+                    },
+                    "offers": {
+                        "@type": "Offer",
+                        "url": productUrl,
+                        "priceCurrency": STORE_CURRENCY,
+                        "price": product.price.toFixed(2),
+                        "availability": "https://schema.org/InStock",
+                        "itemCondition": "https://schema.org/NewCondition"
+                    }
+                }
+            });
+            window.scrollTo(0, 0);
+        }
+
+        function syncFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const sku = params.get("sku");
+            const category = params.get("category") || window.location.hash.replace(/^#/, "");
+
+            if (sku) {
+                showProduct(sku, false);
+            } else if (category) {
+                showCategory(category, false);
             } else {
                 showHome(false);
             }
         }
 
+        // Wire top-level navigation links
+        document.getElementById("home-logo").onclick = (e) => {
+            e.preventDefault();
+            showHome();
+        };
+        document.getElementById("category-back-btn").onclick = (e) => {
+            e.preventDefault();
+            showHome();
+        };
+
         // Initialize
         renderCategories();
-        syncFromHash();
-        window.addEventListener("hashchange", syncFromHash);
-        window.addEventListener("popstate", syncFromHash);
+        syncFromUrl();
+        window.addEventListener("popstate", syncFromUrl);
+        window.addEventListener("hashchange", syncFromUrl);
     </script>
 
 </body>
